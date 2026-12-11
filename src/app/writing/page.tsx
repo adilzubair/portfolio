@@ -12,10 +12,10 @@ export default function WritingIndex() {
   const posts = getPosts();
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-      <h1 className="font-serif text-5xl sm:text-6xl">Writing</h1>
+    <div className="shell max-w-3xl! py-12 sm:py-20">
+      <h1 className="display">Writing</h1>
       <p className="mt-4 max-w-xl text-lg text-muted">
-        Notes on building LLM systems — retrieval, agents, fine-tuning and evaluation.
+        Notes on retrieval, agents, fine-tuning and evaluation.
       </p>
 
       {posts.length === 0 ? (
@@ -32,7 +32,7 @@ export default function WritingIndex() {
                   {formatDate(post.date)}
                 </time>
                 <div>
-                  <h2 className="font-serif text-2xl leading-snug transition-colors group-hover:text-accent">
+                  <h2 className="title transition-colors group-hover:text-accent">
                     {post.title}
                     {post.draft && <span className="ml-2 align-middle font-mono text-[11px] text-accent">draft</span>}
                   </h2>

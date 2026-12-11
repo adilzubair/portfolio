@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fragment_Mono, Fraunces, Schibsted_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { experience, projects, publications, site, skills } from "@/content/site";
@@ -9,14 +9,16 @@ import { Footer } from "@/components/footer";
 import { ThemeProvider } from "@/components/theme";
 import "./globals.css";
 
-const sans = Schibsted_Grotesk({ variable: "--font-body", subsets: ["latin"] });
-const mono = Fragment_Mono({ variable: "--font-code", subsets: ["latin"], weight: "400" });
-// Variable Fraunces: optical size adapts per text size, SOFT rounds the terminals a little.
-const serif = Fraunces({
-  variable: "--font-display",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz", "SOFT"],
+const sans = localFont({
+  src: "../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
+  variable: "--font-body",
+  weight: "100 900",
+});
+const mono = localFont({
+  src: "../../node_modules/@fontsource/fragment-mono/files/fragment-mono-latin-400-normal.woff2",
+  variable: "--font-code",
+  weight: "400",
+  preload: false,
 });
 
 const description = `${site.fullName} is an applied AI engineer in ${site.location} building production LLM systems — RAG, agentic workflows, fine-tuning (LoRA/QLoRA) — and serving models on GPU-backed Kubernetes.`;
@@ -86,8 +88,8 @@ export const viewport: Viewport = {
   // Draw edge to edge, under the iPhone status bar; globals.css and the header pad by the safe-area insets.
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d0d0c" },
+    { media: "(prefers-color-scheme: light)", color: "#fcfaf5" },
+    { media: "(prefers-color-scheme: dark)", color: "#181816" },
   ],
 };
 
@@ -156,11 +158,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${sans.variable} ${mono.variable} ${serif.variable} antialiased`}
+      className={`${sans.variable} ${mono.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
-        {/* Lets CSS hide scroll-reveal content only when JS will run to reveal it. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <ThemeProvider>
           <a

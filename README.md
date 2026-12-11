@@ -1,6 +1,6 @@
 # muhamedadil.com
 
-Personal site of Muhamed Adil Edavana Valappil, applied AI engineer in Dubai. Live at [muhamedadil.com](https://muhamedadil.com).
+Personal site of Muhamed Adil Edavana Valappil, applied AI engineer in Abu Dhabi. Live at [muhamedadil.com](https://muhamedadil.com).
 
 ## Stack
 
@@ -10,8 +10,8 @@ Next.js 16 (App Router, Cache Components, fully prerendered) · Tailwind CSS 4 �
 
 - **Profile, experience, projects, skills, publications, achievements:** `src/content/site.ts`. Everything on the homepage, plus the SEO metadata and JSON-LD, reads from this file.
 - **Writing:** add Markdown files to `content/posts/`. Frontmatter needs `title`, `description`, `date`, and optionally `draft: true`. Drafts show in `npm run dev` only. The Writing nav link and homepage section appear once a non-draft post exists.
-- **Publications:** add entries to `publications` in `site.ts` to show them under Recognition.
-- **Project screenshots:** `public/images/projects/*.webp`. Set `width`/`height` in `site.ts` to match.
+- **Publications:** add entries to `publications` in `site.ts` to show them under Research.
+- **Projects:** `/projects` lists all entries. Set `featured: true` to appear on the homepage and `illustration` to an image path under `/images/` (832 × 466 WebP).
 - **Résumé:** replace `public/resume.pdf`.
 
 ## Development

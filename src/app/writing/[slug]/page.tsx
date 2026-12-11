@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { site } from "@/content/site";
 import { formatDate, getAllPostSlugs, getPost } from "@/lib/posts";
-import { ArrowLeft } from "@/components/icons";
+import { ArrowLeft } from "lucide-react";
 import { Tag } from "@/components/section";
 
 // Every post file is prerendered; drafts resolve to a 404 in production builds.
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PageProps<"/writing/[slug]">)
 
 export default function PostPage({ params }: PageProps<"/writing/[slug]">) {
   return (
-    <article className="mx-auto max-w-2xl px-5 py-16 sm:px-0 sm:py-24">
+    <article className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
       <Link href="/writing" className="group inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
         <ArrowLeft className="transition-transform group-hover:-translate-x-0.5" />
         Writing
@@ -76,7 +76,7 @@ async function Post({ params }: { params: PageProps<"/writing/[slug]">["params"]
           <time dateTime={post.meta.date}>{formatDate(post.meta.date)}</time> · {post.meta.readingMinutes} min read
           {post.meta.draft && <span className="ml-2 text-accent">draft</span>}
         </p>
-        <h1 className="mt-4 font-serif text-4xl leading-[1.1] text-balance sm:text-5xl">
+        <h1 className="mt-4 font-semibold tracking-[-0.05em] text-4xl leading-[1.1] text-balance sm:text-5xl">
           {post.meta.title}
         </h1>
         {post.meta.description && <p className="mt-4 text-lg text-muted">{post.meta.description}</p>}

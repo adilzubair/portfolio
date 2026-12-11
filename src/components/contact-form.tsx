@@ -3,13 +3,13 @@
 import { useState, type FormEvent } from "react";
 import { track } from "@vercel/analytics";
 import { site } from "@/content/site";
-import { ArrowRight, Check } from "./icons";
+import { ArrowRight, Check } from "lucide-react";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 // 16px on phones: iOS Safari zooms the page into any field with smaller text.
 const field =
-  "w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-base text-fg sm:text-[15px] placeholder:text-faint transition-colors focus:border-accent focus:outline-none";
+  "w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-base text-fg sm:text-[15px] placeholder:text-faint transition-colors focus:border-accent";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -77,7 +77,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-90 disabled:opacity-60"
+          className="action group disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Send message"}
           <ArrowRight className="transition-transform group-hover:translate-x-0.5" />

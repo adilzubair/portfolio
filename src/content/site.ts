@@ -9,7 +9,6 @@ export const site = {
   location: "the UAE",
   city: "Abu Dhabi",
   timeZone: "Asia/Dubai",
-  avatar: "/images/avatar.webp",
   email: "muhamedadil03@gmail.com",
   resume: "/resume.pdf",
   // Toggles the "open to roles" badge in the hero.
@@ -17,17 +16,11 @@ export const site = {
     open: false,
     label: "Open to on-site roles in the UAE",
   },
-  headline:
-    "I build LLM systems that hold up in production — retrieval, agents and fine-tuned models — and run the GPU infrastructure that serves them.",
-  // Large pull-quote at the top of the About section.
-  statement:
-    "Models are the easy part. I work on everything around them — grounding, evaluation, serving, and the GPUs underneath.",
-  // Scrolling strip under the hero.
-  marquee: ["LangGraph", "RAG", "Ollama", "Kubernetes", "GPU serving", "FastAPI", "QLoRA", "PyTorch", "Go", "Python", "OpenVINO", "ChromaDB", "Docker", "Evaluation"],
+  headline: "I build AI agents and search tools, fine-tune language models, and run the GPU infrastructure they rely on.",
   intro: [
-    "I'm an AI engineer at Cyber Core Technology in Abu Dhabi. I build internal AI applications from implementation through deployment, and I run the GPU-backed Kubernetes cluster they're served from — installing GPU nodes, joining them to the cluster, and deploying and serving models on it.",
+    "I work at Cyber Core Technology in Abu Dhabi. I build internal AI applications and run the Kubernetes cluster that serves them. On a given day, I might be installing a GPU node, deploying a model or working on the application itself.",
     "Before that, at Greentruth Technology, I built LLM-powered decision support on local models with evaluation pipelines and LoRA fine-tuning. Earlier I wrote Go and Python services at Cooee, optimized LLM inference on Intel CPUs with OpenVINO, and published two peer-reviewed papers on hyperspectral imaging as a research intern in Taiwan.",
-    "Outside work I build local-first AI tools, like FindIt, offline multimodal search that travels on an external drive; Scout, a private launcher for Windows 11; and Loomin-Docs, a collaborative editor with a grounded AI assistant for air-gapped environments.",
+    "Outside work, I like building software that works offline. That constraint led me to put a search engine on a portable drive with FindIt and build a collaborative editor for air-gapped networks with Loomin-Docs.",
   ],
   socials: [
     { label: "GitHub", handle: "adilzubair", href: "https://github.com/adilzubair" },
@@ -170,26 +163,29 @@ export type Project = {
   // Shown instead of a source link, e.g. for a private repository.
   status?: string;
   featured?: boolean;
+  illustration?: string;
 };
 
 // Featured projects lead with production-style AI work: retrieval, agents, on-device inference, deployment.
 export const projects: Project[] = [
   {
     slug: "cortex",
+    illustration: "/images/cortex.webp",
     title: "Cortex",
     tagline: "Multi-agent coding assistant for your own codebase",
     description:
-      "A RAG-based coding assistant orchestrated with LangGraph: a planner, explorer and builder sub-agents share tools over an incrementally indexed repo. SHA-256 change detection keeps re-indexing cheap, Jedi LSP adds static analysis for Python, and retrieval is reranked before it reaches the model. Runs on local models via Ollama or on OpenAI, across multiple projects.",
+      "Cortex indexes a repository so its agents can plan changes, explore the code and implement a solution. It hashes files to index only what changed, uses Jedi to trace Python symbols and reranks search results before sending context to a model. It works with local models through Ollama or with OpenAI.",
     stack: ["LangGraph", "LangChain", "Ollama", "ChromaDB", "Jedi LSP", "Python"],
     repo: "https://github.com/adilzubair/cortex",
     featured: true,
   },
   {
     slug: "findit",
+    illustration: "/images/findit.webp",
     title: "FindIt",
     tagline: "Offline multimodal search that travels with your drive",
     description:
-      "Prepare an external drive once, then search its photos, videos, documents and audio offline on any Windows PC — the app, models and index travel with the drive. On-device EmbeddingGemma 2 puts text, images, video and audio in one vector space; USearch ANN and SQLite full-text results are merged with reciprocal rank fusion. Whisper transcribes speech with offline voice-activity detection, face matching enables named-people search, and a benchmark tool measures retrieval against exhaustive search at scale.",
+      "Search photos, videos, documents and audio on any Windows PC, even offline. The app, models and index all travel on the drive. FindIt combines keyword and semantic search, transcribes speech with Whisper and lets you find people by name.",
     stack: ["C# / .NET", "EmbeddingGemma 2", "Whisper", "USearch", "SQLite FTS5"],
     repo: "https://github.com/adilzubair/FindIt",
     live: "https://findit.muhamedadil.com/",
@@ -197,20 +193,22 @@ export const projects: Project[] = [
   },
   {
     slug: "loomin-docs",
+    illustration: "/images/loomin-docs.webp",
     title: "Loomin-Docs",
     tagline: "Collaborative writing with a grounded AI assistant, fully air-gapped",
     description:
-      "An offline-first collaborative editor for air-gapped environments: real-time TipTap editing over websockets, an AI sidebar grounded in uploaded PDFs and notes via FAISS retrieval, PII masking before prompt assembly, and switchable Ollama models. Ships as an offline Docker bundle for a clean RHEL 9 VM, with a deterministic RAG faithfulness check.",
+      "A team can edit documents together and ask questions about its own PDFs and notes without an internet connection. The assistant retrieves relevant passages and masks personal information before sending them to a local model. The entire editor ships as an offline Docker bundle for RHEL 9.",
     stack: ["FastAPI", "React", "Ollama", "FAISS", "Docker", "RHEL 9"],
     repo: "https://github.com/adilzubair/Loomin-Docs",
     featured: true,
   },
   {
     slug: "scout",
+    illustration: "/images/scout.webp",
     title: "Scout",
     tagline: "A private launcher for Windows 11, with optional local AI",
     description:
-      "Search apps, files and browser history in plain language, preview results, control Windows settings and reopen saved workspaces from one shortcut. Everything runs locally; optional on-device models (Laya decision models for ranking and intent, EmbeddingGemma 2 for multimodal search) refine results without sending data anywhere. Public beta.",
+      "Open apps, search files and browser history, change settings or restore a workspace from one shortcut. Scout runs locally on Windows 11. Optional on-device models rank results and help match queries to what you meant. Available in public beta.",
     stack: ["C#", ".NET", "WPF", "EmbeddingGemma", "Local AI"],
     repo: "https://github.com/adilzubair/scout",
     live: "https://scout.muhamedadil.com/",
