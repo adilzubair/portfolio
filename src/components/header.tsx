@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu } from "lucide-react";
+import { ArrowUpRight, Menu, Terminal } from "lucide-react";
 import { site } from "@/content/site";
 import { ThemeToggle } from "./theme";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./ui/dialog";
@@ -15,8 +15,9 @@ export function Header({ showWriting }: { showWriting: boolean }) {
   const links = [
     { label: "Projects", href: "/#projects" },
     { label: "Experience", href: "/#experience" },
-    { label: "About", href: "/#about" },
+    { label: "Research", href: "/#publications" },
     ...(showWriting ? [{ label: "Writing", href: "/writing" }] : []),
+    { label: "About", href: "/#about" },
   ];
 
   useEffect(() => {
@@ -60,20 +61,16 @@ export function Header({ showWriting }: { showWriting: boolean }) {
     <header className="masthead">
       <div className="shell bar">
         <Link href="/" className="brand" aria-label={site.name + ", home"}>
-          <svg viewBox="0 0 32 32" className="spark" aria-hidden>
-            <path
-              d="M16 0v32M0 16h32M4.7 4.7l22.6 22.6M4.7 27.3 27.3 4.7"
-              stroke="currentColor"
-              strokeWidth="5.5"
-            />
-          </svg>
+          <span className="brand-mark">
+            <Terminal aria-hidden />
+          </span>
           {site.name}
         </Link>
         {navigation}
         <div className="flex items-center gap-1 sm:gap-4">
           <ThemeToggle />
           <Link href="/#contact" className="action">
-            Get in touch <ArrowUpRight />
+            Contact <ArrowUpRight />
           </Link>
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger className="icon-button mobile-nav" aria-label="Open navigation">

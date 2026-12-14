@@ -1,63 +1,42 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, FileText, MapPin, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText, MapPin, Plus } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { CopyButton } from "@/components/copy-button";
-import { LocalTime } from "@/components/motion";
+import { LossLandscape } from "@/components/loss-landscape";
+import { SocialIcon } from "@/components/icons";
 import { ProjectGallery } from "@/components/projects";
 import { SocialLinks } from "@/components/section";
-import { achievements, education, experience, projects, publications, site, skills } from "@/content/site";
+import { achievements, education, experience, projects, publications, site } from "@/content/site";
 import { formatDate, getPosts } from "@/lib/posts";
 
 function Introduction() {
   return (
     <section className="hero" aria-label="Introduction">
-      <div className="hero-copy">
+      <div>
         <div className="location mono">
-          <MapPin /> {site.city}, UAE <span className="separator">·</span>
-          <LocalTime timeZone={site.timeZone} /> GST
+          <MapPin /> {site.city}, UAE
         </div>
-        <h1>
-          Hi, I’m{" "}
-          <span className="underlined">
-            Adil<span className="text-[var(--orange)]">.</span>
-            <svg viewBox="0 0 210 20" fill="none" preserveAspectRatio="none" aria-hidden>
-              <path
-                pathLength="1"
-                strokeDasharray="1"
-                d="M5 15 Q82 -1 202 8"
-                stroke="currentColor"
-                strokeWidth="6"
-                strokeLinecap="round"
-              />
-            </svg>
-          </span>
-        </h1>
+        <h1>{site.name}</h1>
+        <p className="role">{site.role}</p>
         <p className="intro">
-          <strong>{site.role}.</strong> {site.headline}
+          {site.headline} At <a href="#experience">{experience[0].company}</a>, I deploy models and manage a
+          GPU-backed Kubernetes cluster.
         </p>
         {site.availability.open && <p className="mt-3 text-accent">{site.availability.label}</p>}
-        <div className="flex flex-col items-start">
-          <div className="actions">
-            <a className="action" href="#projects">
-              View projects <ArrowDown />
-            </a>
-            <a className="action outline-action" href={site.resume} target="_blank" rel="noopener">
-              <FileText /> Résumé
-            </a>
-          </div>
-          <SocialLinks />
+        <div className="actions">
+          <a className="action" href={site.resume} target="_blank" rel="noopener">
+            <FileText /> Résumé <ArrowUpRight />
+          </a>
+          {site.socials
+            .filter(({ label }) => label !== "X")
+            .map(({ label, href }) => (
+              <a key={label} className="text-link" href={href} target="_blank" rel="noreferrer">
+                <SocialIcon label={label} /> {label}
+              </a>
+            ))}
         </div>
       </div>
-      <Image
-        className="portrait"
-        src="/images/studio.webp"
-        width={1402}
-        height={1122}
-        alt="Adil wearing headphones and working at his laptop"
-        preload
-        unoptimized
-      />
+      <LossLandscape />
     </section>
   );
 }
@@ -92,6 +71,7 @@ function Experience() {
               <span>
                 <span className="role-title">{role.company}</span>
                 <span className="caption">{role.title}</span>
+                <span className="role-summary">{role.summary}</span>
               </span>
               <span className="role-dates mono">
                 {role.start} – {role.end}
@@ -124,20 +104,6 @@ function About() {
           ))}
         </div>
         <div className="rows mt-9 border-y border-line pt-6">
-          <details id="skills">
-            <summary>
-              <span className="role-title">Tools &amp; skills</span>
-              <Plus />
-            </summary>
-            <dl className="grid gap-6 pb-8 sm:grid-cols-2">
-              {skills.map(({ group, items }) => (
-                <div key={group}>
-                  <dt className="font-semibold">{group}</dt>
-                  <dd className="caption">{items.join(", ")}</dd>
-                </div>
-              ))}
-            </dl>
-          </details>
           <details id="recognition">
             <summary>
               <span className="role-title">Education &amp; recognition</span>
@@ -229,14 +195,12 @@ export default function Home() {
       <Introduction />
       <SelectedProjects />
       <Experience />
-      <About />
-      <Writing />
       <Publications />
+      <Writing />
+      <About />
       <section id="contact" className="block-section grid gap-10 md:grid-cols-2 md:gap-16">
         <div>
-          <h2 className="section-title">
-            Get in touch<span className="text-[var(--orange)]">.</span>
-          </h2>
+          <h2 className="section-title">Get in touch</h2>
           <p className="readable mt-5 mb-6 max-w-sm">
             Have a project in mind or a question about my work? Send me a message.
           </p>

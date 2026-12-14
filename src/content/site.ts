@@ -8,7 +8,6 @@ export const site = {
   role: "Applied AI Engineer",
   location: "the UAE",
   city: "Abu Dhabi",
-  timeZone: "Asia/Dubai",
   email: "muhamedadil03@gmail.com",
   resume: "/resume.pdf",
   // Toggles the "open to roles" badge in the hero.
@@ -16,11 +15,10 @@ export const site = {
     open: false,
     label: "Open to on-site roles in the UAE",
   },
-  headline: "I build AI agents and search tools, fine-tune language models, and run the GPU infrastructure they rely on.",
+  headline: "I build AI agents and offline search systems.",
   intro: [
-    "I work at Cyber Core Technology in Abu Dhabi. I build internal AI applications and run the Kubernetes cluster that serves them. On a given day, I might be installing a GPU node, deploying a model or working on the application itself.",
-    "Before that, at Greentruth Technology, I built LLM-powered decision support on local models with evaluation pipelines and LoRA fine-tuning. Earlier I wrote Go and Python services at Cooee, optimized LLM inference on Intel CPUs with OpenVINO, and published two peer-reviewed papers on hyperspectral imaging as a research intern in Taiwan.",
-    "Outside work, I like building software that works offline. That constraint led me to put a search engine on a portable drive with FindIt and build a collaborative editor for air-gapped networks with Loomin-Docs.",
+    "I like working with constraints. What can a language model do on a laptop CPU? Can you search a video by describing a scene, with everything running from a USB drive?",
+    "Those questions have taken me from optimizing TinyLlama on Intel CPUs to building FindIt and Loomin-Docs, a collaborative editor for teams on air-gapped networks.",
   ],
   socials: [
     { label: "GitHub", handle: "adilzubair", href: "https://github.com/adilzubair" },
@@ -160,51 +158,58 @@ export type Project = {
   stack: string[];
   repo?: string;
   live?: string;
-  // Shown instead of a source link, e.g. for a private repository.
   status?: string;
-  featured?: boolean;
-  illustration?: string;
+  featured?: "search" | "agents" | "training";
+  evidence?: { title: string; detail: string; href: string; label: string };
 };
 
 // Featured projects lead with production-style AI work: retrieval, agents, on-device inference, deployment.
 export const projects: Project[] = [
   {
-    slug: "cortex",
-    illustration: "/images/cortex.webp",
-    title: "Cortex",
-    tagline: "Multi-agent coding assistant for your own codebase",
-    description:
-      "Cortex indexes a repository so its agents can plan changes, explore the code and implement a solution. It hashes files to index only what changed, uses Jedi to trace Python symbols and reranks search results before sending context to a model. It works with local models through Ollama or with OpenAI.",
-    stack: ["LangGraph", "LangChain", "Ollama", "ChromaDB", "Jedi LSP", "Python"],
-    repo: "https://github.com/adilzubair/cortex",
-    featured: true,
-  },
-  {
     slug: "findit",
-    illustration: "/images/findit.webp",
     title: "FindIt",
-    tagline: "Offline multimodal search that travels with your drive",
+    featured: "search",
+    tagline: "Offline multimodal search for photos, video, audio and documents. The models and index travel on a USB drive.",
+    status: "Development preview",
+    evidence: {
+      title: "Testing on a physical drive",
+      detail: "I tested exact and semantic search on an 8 GB FAT32 USB stick, then used the prepared drive on a second PC. The indexing worker passed 25 recovery tests, including interrupted writes and a simulated full disk.",
+      href: "https://github.com/adilzubair/FindIt/blob/main/docs/validation.md",
+      label: "View validation results",
+    },
     description:
-      "Search photos, videos, documents and audio on any Windows PC, even offline. The app, models and index all travel on the drive. FindIt combines keyword and semantic search, transcribes speech with Whisper and lets you find people by name.",
-    stack: ["C# / .NET", "EmbeddingGemma 2", "Whisper", "USearch", "SQLite FTS5"],
+      "I wanted to find a scene in a video by describing it, even on a PC without an internet connection. FindIt runs from a USB drive on Windows. It combines keyword and vector search with Whisper transcripts to find matching moments in video and audio.",
+    stack: ["C# / .NET", "Whisper", "USearch", "EmbeddingGemma 2", "SQLite FTS5"],
     repo: "https://github.com/adilzubair/FindIt",
     live: "https://findit.muhamedadil.com/",
-    featured: true,
+  },
+  {
+    slug: "cortex",
+    title: "Cortex",
+    featured: "agents",
+    tagline: "A coding assistant that combines semantic search with Python symbol analysis to trace definitions and references.",
+    evidence: {
+      title: "Incremental indexing",
+      detail: "I use a SHA-256 hash for each file so a small edit only triggers new embeddings for the files that changed.",
+      href: "/writing/how-cortex-reads-your-code",
+      label: "Read the engineering notes",
+    },
+    description:
+      "Cortex indexes a repository so its agents can plan changes, explore the code and implement a solution. It hashes files to index only what changed, uses Jedi to trace Python symbols and reranks search results before sending context to a model. It works with local models through Ollama or with OpenAI.",
+    stack: ["Python", "LangGraph", "Ollama", "ChromaDB", "Jedi LSP", "LangChain"],
+    repo: "https://github.com/adilzubair/cortex",
   },
   {
     slug: "loomin-docs",
-    illustration: "/images/loomin-docs.webp",
     title: "Loomin-Docs",
     tagline: "Collaborative writing with a grounded AI assistant, fully air-gapped",
     description:
       "A team can edit documents together and ask questions about its own PDFs and notes without an internet connection. The assistant retrieves relevant passages and masks personal information before sending them to a local model. The entire editor ships as an offline Docker bundle for RHEL 9.",
     stack: ["FastAPI", "React", "Ollama", "FAISS", "Docker", "RHEL 9"],
     repo: "https://github.com/adilzubair/Loomin-Docs",
-    featured: true,
   },
   {
     slug: "scout",
-    illustration: "/images/scout.webp",
     title: "Scout",
     tagline: "A private launcher for Windows 11, with optional local AI",
     description:
@@ -212,7 +217,6 @@ export const projects: Project[] = [
     stack: ["C#", ".NET", "WPF", "EmbeddingGemma", "Local AI"],
     repo: "https://github.com/adilzubair/scout",
     live: "https://scout.muhamedadil.com/",
-    featured: true,
   },
   {
     slug: "ai-harness-basics",
@@ -234,11 +238,18 @@ export const projects: Project[] = [
   },
   {
     slug: "fine-tuning",
-    title: "Phi-3 Medical QLoRA",
-    tagline: "QLoRA fine-tuning of small LLMs on consumer GPUs",
+    title: "Phi-3 QLoRA",
+    featured: "training",
+    tagline: "Fine-tuning Phi-3 Mini on medical Q&A with 4-bit weights and LoRA adapters to fit a consumer GPU.",
+    evidence: {
+      title: "Training setup",
+      detail: "I configured the run for 15,000 examples with rank-16 adapters. Each GPU processes two examples at a time and accumulates gradients over eight steps before updating the weights.",
+      href: "https://github.com/adilzubair/phi3-medical-qlora/blob/master/src/train.py",
+      label: "View training configuration",
+    },
     description:
-      "QLoRA fine-tunes of Phi-3-mini on medical Q&A with 4-bit quantization, training ~1% of parameters; companion experiments cover LoRA instruction-tuning of GPT-2 Medium and PEFT versus full fine-tuning on DistilBERT.",
-    stack: ["PyTorch", "Hugging Face PEFT", "QLoRA", "bitsandbytes"],
+      "I wanted to adapt Phi-3 Mini to medical questions on a consumer GPU. I loaded the base model in 4-bit precision, froze its weights and trained LoRA adapters on the attention and feed-forward layers.",
+    stack: ["PyTorch", "PEFT", "bitsandbytes", "QLoRA"],
     repo: "https://github.com/adilzubair/phi3-medical-qlora",
   },
   {

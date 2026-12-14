@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
-import { ArrowUpRight, Plus, Search, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Cpu, Plus, ScanSearch, Search, Workflow, X } from "lucide-react";
 import type { Project } from "@/content/site";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ui/dialog";
 import { CopyButton } from "./copy-button";
 import { GitHub } from "./icons";
 import { Tag } from "./section";
+
+const categoryIcons = { search: ScanSearch, agents: Workflow, training: Cpu };
 
 // Keep existing portfolio bookmarks valid, including projects now listed only in the archive.
 export function ProjectGallery({ projects, results }: { projects: Project[]; results?: Project[] }) {
@@ -58,20 +59,17 @@ export function ProjectGallery({ projects, results }: { projects: Project[]; res
                 className={compact ? "row-link" : "project-card"}
                 aria-label={project.title + " — " + project.tagline + ". View details"}
               >
-                {!compact && project.illustration && (
-                  <span className="project-art">
-                    <Image src={project.illustration} width={832} height={466} alt="" unoptimized />
-                  </span>
-                )}
-                <span className={compact ? "contents" : "project-caption"}>
-                  <span>
-                    <span className={compact ? "role-title" : "project-name"}>{project.title}</span>
-                    <span className="caption">{project.tagline}</span>
-                  </span>
-                  <span className="project-arrow">
+                {compact ? (
+                  <>
+                    <span>
+                      <span className="role-title">{project.title}</span>
+                      <span className="caption">{project.tagline}</span>
+                    </span>
                     <Plus />
-                  </span>
-                </span>
+                  </>
+                ) : (
+                  <FeaturedCard project={project} />
+                )}
               </DialogTrigger>
               <ProjectDetails project={project} />
             </Dialog>
@@ -87,11 +85,46 @@ export function ProjectGallery({ projects, results }: { projects: Project[]; res
   );
 }
 
+function FeaturedCard({ project }: { project: Project }) {
+  if (!project.featured) return null;
+  const Icon = categoryIcons[project.featured];
+  return (
+    <>
+      <span className="project-heading">
+        <span className="project-icon">
+          <Icon />
+        </span>
+        <span className="project-name">{project.title}</span>
+        <ArrowRight className="project-arrow" />
+      </span>
+      <span className="caption">{project.tagline}</span>
+      <span className="stack">
+        {project.stack.slice(0, 3).map((name) => (
+          <span key={name}>{name}</span>
+        ))}
+      </span>
+    </>
+  );
+}
+
 function ProjectDetails({ project }: { project: Project }) {
   return (
     <DialogContent>
-      <DialogTitle className="section-title pr-8">{project.title}</DialogTitle>
+      <DialogTitle className="section-title pr-20">{project.title}</DialogTitle>
+      <div className="absolute top-3.5 right-14">
+        <CopyButton />
+      </div>
+      {project.status && <p className="mono mt-3 text-accent">{project.status}</p>}
       <DialogDescription className="mt-5 leading-relaxed text-muted">{project.description}</DialogDescription>
+      {project.evidence && (
+        <div className="mt-6 border-t border-line pt-5">
+          <h3 className="font-semibold">{project.evidence.title}</h3>
+          <p className="mt-2 leading-relaxed text-muted">{project.evidence.detail}</p>
+          <a href={project.evidence.href} className="text-link text-accent" target="_blank" rel="noreferrer">
+            {project.evidence.label} <ArrowUpRight />
+          </a>
+        </div>
+      )}
       <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
         {project.stack.map((name) => (
           <Tag key={name}>{name}</Tag>
@@ -113,8 +146,6 @@ function ProjectDetails({ project }: { project: Project }) {
             <GitHub /> Source code
           </a>
         )}
-        <CopyButton />
-        {project.status && <span className="mono">{project.status}</span>}
       </div>
     </DialogContent>
   );

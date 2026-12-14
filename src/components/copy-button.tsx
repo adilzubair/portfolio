@@ -28,7 +28,7 @@ export function CopyButton({ email }: { email?: string }) {
       </button>
       <span
         role="status"
-        className="absolute right-0 bottom-full w-max max-w-52 rounded-md bg-fg px-3 py-1.5 text-xs text-bg empty:hidden"
+        className={`absolute right-0 ${email ? "bottom-full" : "top-full"} w-max max-w-52 rounded-md bg-fg px-3 py-1.5 text-xs text-bg empty:hidden`}
       >
         {feedback}
       </span>

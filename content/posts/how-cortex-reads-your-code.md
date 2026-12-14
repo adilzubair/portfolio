@@ -1,6 +1,6 @@
 ---
 title: How Cortex Reads Your Code Like You Do
-description: Building an AI coding assistant that actually understands your codebase — from incremental SHA-256 indexing and LSP-powered static analysis to semantic search with reranking. Multi-agent orchestration with LangGraph, zero hallucinations.
+description: How Cortex uses file hashes, Python symbol analysis and reranking to find relevant code before a model answers.
 date: 2026-04-06
 tags: [RAG, LangGraph, AI, Python]
 ---
@@ -23,9 +23,9 @@ Raw text isn't enough. Cortex integrates with the Language Server Protocol to un
 
 Cortex doesn't use a single monolithic agent. Instead, it orchestrates specialized agents through LangGraph — one for semantic search with reranking, one for static analysis, another for code generation. Each agent has a defined role and they collaborate through structured messages. Think of it like a dev team, not a solo junior.
 
-## Zero Hallucinations by Design
+## Grounding answers in code
 
-Every response is grounded in retrieved context. If the agents can't find relevant information, they say so — no made-up functions or imaginary APIs. This strict grounding is non-negotiable for a developer tool. You can't ship code based on an AI hallucination.
+A semantic search can bring back several functions with similar names. For Python code, Cortex can look up the actual definition and references with Jedi. When retrieval comes up short, the agent should say what it couldn’t find. I still check generated changes against the source.
 
 ---
 
