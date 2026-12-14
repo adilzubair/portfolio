@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { alternatesFor, breadcrumbs, ids, serializeJsonLd } from "@/lib/seo";
+import { alternatesFor, breadcrumbs, ids, ogImage, serializeJsonLd } from "@/lib/seo";
 import { site } from "@/content/site";
 import { formatDate, getPosts } from "@/lib/posts";
 
@@ -13,6 +13,13 @@ export const metadata: Metadata = {
     url: "/writing",
     title: `Writing — ${site.name}`,
     description: "Notes on inference, retrieval and building AI systems.",
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Writing — ${site.name}`,
+    description: "Notes on inference, retrieval and building AI systems.",
+    images: [ogImage],
   },
 };
 

@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { publications, site } from "@/content/site";
-import { ids, personNode, projectItemList, SITE_UPDATED, serializeJsonLd, alternatesFor } from "@/lib/seo";
+import { ids, personNode, projectItemList, SITE_UPDATED, serializeJsonLd, alternatesFor, journalName } from "@/lib/seo";
 import { getPosts } from "@/lib/posts";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -128,7 +128,7 @@ const jsonLd = {
       datePublished: pub.year,
       url: pub.href,
       sameAs: `https://doi.org/${pub.doi}`,
-      isPartOf: { "@type": "Periodical", name: pub.venue.split(" ")[0] },
+      isPartOf: { "@type": "Periodical", name: journalName(pub.venue) },
       author: pub.authors.map((a) => (a === pub.me ? { "@id": ids.person } : { "@type": "Person", name: a })),
     })),
   ],

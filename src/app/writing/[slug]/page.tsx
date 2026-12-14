@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { site } from "@/content/site";
-import { alternatesFor, breadcrumbs, ids, serializeJsonLd } from "@/lib/seo";
+import { alternatesFor, breadcrumbs, ids, ogImage, serializeJsonLd } from "@/lib/seo";
 import { formatDate, getAllPostSlugs, getPost } from "@/lib/posts";
 import { ArrowLeft } from "lucide-react";
 import { Tag } from "@/components/section";
@@ -40,8 +40,9 @@ export async function generateMetadata({ params }: PageProps<"/writing/[slug]">)
       modifiedTime: post.meta.date,
       authors: [site.fullName],
       tags: post.meta.tags,
+      images: [ogImage],
     },
-    twitter: { card: "summary_large_image", title: post.meta.title, description: post.meta.description },
+    twitter: { card: "summary_large_image", title: post.meta.title, description: post.meta.description, images: [ogImage] },
   };
 }
 

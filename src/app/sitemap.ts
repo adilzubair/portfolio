@@ -9,8 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: site.url, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 1 },
     { url: `${site.url}/projects`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site.url}${site.resume}`, lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.5 },
-    { url: `${site.url}/llms.txt`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${site.url}/llms-full.txt`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.4 },
     ...(posts.length > 0
       ? [
           { url: `${site.url}/writing`, lastModified: posts[0].date, changeFrequency: "weekly" as const, priority: 0.7 },

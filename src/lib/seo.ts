@@ -17,6 +17,21 @@ export function alternatesFor(path: string): NonNullable<Metadata["alternates"]>
   return { canonical: path, types: { "text/plain": "/llms.txt" } };
 }
 
+// Next replaces `openGraph`/`twitter` wholesale on pages that set their own, which drops the image from
+// the root opengraph-image file convention, so those pages re-add it here. The hash query Next appends
+// on the root page is only a cache-buster; the bare route resolves to the same image.
+export const ogImage = {
+  url: `${site.url}/opengraph-image`,
+  width: 1200,
+  height: 630,
+  alt: `${site.name} — ${site.role}`,
+};
+
+// "Smart Cities 8(2), 51" -> "Smart Cities"
+export function journalName(venue: string) {
+  return venue.replace(/\s+\d+(\(\d+\))?(,\s*[\w-]+)?$/, "");
+}
+
 // Escapes "<" so data can never close the script tag.
 export function serializeJsonLd(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
