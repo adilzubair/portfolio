@@ -48,8 +48,8 @@ function SelectedProjects() {
     <section className="block-section" id="projects">
       <div className="section-head">
         <h2 className="section-title">Selected projects</h2>
-        <Link className="text-link" href="/projects">
-          All projects <ArrowRight />
+        <Link className="text-link archive-switch" href="/projects">
+          All projects <span className="mono">{projects.length}</span> <ArrowRight />
         </Link>
       </div>
       <ProjectGallery projects={projects} />

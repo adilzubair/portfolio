@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { getPosts } from "@/lib/posts";
 
 // Bump when the homepage content changes meaningfully.
-const SITE_UPDATED = "2026-12-12";
+const SITE_UPDATED = "2026-12-14";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getPosts();

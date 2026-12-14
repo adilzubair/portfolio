@@ -11,11 +11,15 @@ export const metadata = {
 
 export default function Projects() {
   return (
-    <div className="shell max-w-3xl! py-12 sm:py-20">
-      <Link href="/#projects" className="text-link mb-6 text-muted">
-        <ArrowLeft /> Selected projects
-      </Link>
-      <h1 className="display">All projects</h1>
+    <div className="shell pt-8 pb-14 min-[921px]:pt-0">
+      <div className="section-head">
+        <h1 className="display">
+          All projects<span className="text-accent">.</span>
+        </h1>
+        <Link href="/#projects" className="text-link archive-switch">
+          <ArrowLeft /> Selected<span className="sr-only"> projects</span>
+        </Link>
+      </div>
       <ProjectArchive projects={projects} />
     </div>
   );

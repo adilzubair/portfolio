@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useState, ViewTransition } from "react";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Plus, Search, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
 import type { Project } from "@/content/site";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ui/dialog";
 import { CopyButton } from "./copy-button";
@@ -12,14 +13,14 @@ import { Tag } from "./section";
 // Keep existing portfolio bookmarks valid, including projects now listed only in the archive.
 export function ProjectGallery({ projects, results }: { projects: Project[]; results?: Project[] }) {
   const [selected, setSelected] = useState("");
-  const compact = results !== undefined;
+  const archive = results !== undefined;
   const visible = results ?? projects.filter((project) => project.featured);
 
   useEffect(() => {
     function readLocation(event?: Event) {
       const project = projects.find((item) => window.location.hash === "#project-" + item.slug);
       setSelected(project?.slug ?? "");
-      if (!event && project && !compact && !project.featured) {
+      if (!event && project && !archive && !project.featured) {
         document.getElementById("projects")?.scrollIntoView({ behavior: "instant" });
       }
     }
@@ -30,7 +31,7 @@ export function ProjectGallery({ projects, results }: { projects: Project[]; res
       window.removeEventListener("hashchange", readLocation);
       window.removeEventListener("popstate", readLocation);
     };
-  }, [projects, compact]);
+  }, [projects, archive]);
 
   function toggle(project: Project, open: boolean) {
     if (open) {
@@ -46,36 +47,55 @@ export function ProjectGallery({ projects, results }: { projects: Project[]; res
   }
 
   const hiddenSelection = projects.find((item) => item.slug === selected && !visible.includes(item));
-  const List = compact ? "ul" : "div";
-  const Item = compact ? "li" : "article";
   return (
     <>
-      <List className={compact ? "rows" : "project-grid"}>
-        {visible.map((project) => (
-          <Item key={project.slug} id={"project-" + project.slug}>
-            <Dialog open={selected === project.slug} onOpenChange={(open) => toggle(project, open)}>
-              <DialogTrigger
-                className={compact ? "row-link" : "project-card"}
-                data-topic={project.featured}
-                aria-label={project.title + " — " + project.tagline + ". View details"}
-              >
-                {compact ? (
-                  <>
-                    <span>
-                      <span className="role-title">{project.title}</span>
-                      <span className="caption">{project.tagline}</span>
-                    </span>
-                    <Plus />
-                  </>
-                ) : (
-                  <FeaturedCard project={project} />
-                )}
-              </DialogTrigger>
-              <ProjectDetails project={project} />
-            </Dialog>
-          </Item>
-        ))}
-      </List>
+      <ul className={archive ? "project-grid archive-grid" : "project-grid"}>
+        {visible.map((project) => {
+          const spotlight = archive && project.slug === "mynf";
+          return (
+            <ViewTransition
+              key={project.slug}
+              name={"project-" + project.slug}
+              default="none"
+              share="project-morph"
+            >
+              <li id={"project-" + project.slug} className={spotlight ? "spotlight" : undefined}>
+                <Dialog open={selected === project.slug} onOpenChange={(open) => toggle(project, open)}>
+                  <div className="project-card" data-topic={project.topic}>
+                    <div className="card-copy">
+                      <h3 className="project-heading">
+                        <Image
+                          src={`/pixels/${project.icon}.png`}
+                          className="project-icon"
+                          width={40}
+                          height={40}
+                          alt=""
+                          unoptimized
+                        />
+                        <DialogTrigger
+                          className="project-name"
+                          aria-label={project.title + " — View details"}
+                        >
+                          {project.title}
+                        </DialogTrigger>
+                        <ArrowRight className="project-arrow" />
+                      </h3>
+                      <p className="caption">{project.tagline}</p>
+                      <div className="stack">
+                        {project.stack.slice(0, 3).map((name) => (
+                          <span key={name}>{name}</span>
+                        ))}
+                      </div>
+                    </div>
+                    {spotlight && project.evidence && <MynfResults href={project.evidence.href} />}
+                  </div>
+                  <ProjectDetails project={project} />
+                </Dialog>
+              </li>
+            </ViewTransition>
+          );
+        })}
+      </ul>
       {hiddenSelection && (
         <Dialog open onOpenChange={(open) => toggle(hiddenSelection, open)}>
           <ProjectDetails project={hiddenSelection} />
@@ -85,29 +105,32 @@ export function ProjectGallery({ projects, results }: { projects: Project[]; res
   );
 }
 
-function FeaturedCard({ project }: { project: Project }) {
-  if (!project.featured) return null;
+function MynfResults({ href }: { href: string }) {
+  const runs = [
+    { task: "Python", low: 153, high: 158 },
+    { task: "Long prompt", low: 96, high: 113 },
+    { task: "Prose", low: 84, high: 91 },
+  ];
   return (
-    <>
-      <span className="project-heading">
-        <Image
-          src={`/pixels/${project.featured}.png`}
-          className="project-icon"
-          width={40}
-          height={40}
-          alt=""
-          unoptimized
-        />
-        <span className="project-name">{project.title}</span>
-        <ArrowRight className="project-arrow" />
-      </span>
-      <span className="caption">{project.tagline}</span>
-      <span className="stack">
-        {project.stack.slice(0, 3).map((name) => (
-          <span key={name}>{name}</span>
-        ))}
-      </span>
-    </>
+    <div className="decode">
+      <p>M5 Pro · Warm decode (tok/s)</p>
+      {runs.map(({ task, low, high }) => (
+        <div key={task}>
+          <span>{task}</span>
+          <span className="track" aria-hidden>
+            <span style={{ width: (high / 160) * 100 + "%" }}>
+              <i style={{ width: (low / high) * 100 + "%" }} />
+            </span>
+          </span>
+          <span>
+            {low}–{high}
+          </span>
+        </div>
+      ))}
+      <Link className="text-link text-accent" href={href}>
+        Read the interactive write-up <ArrowRight />
+      </Link>
+    </div>
   );
 }
 
@@ -124,9 +147,20 @@ function ProjectDetails({ project }: { project: Project }) {
         <div className="mt-6 border-t border-line pt-5">
           <h3 className="font-semibold">{project.evidence.title}</h3>
           <p className="mt-2 leading-relaxed text-muted">{project.evidence.detail}</p>
-          <a href={project.evidence.href} className="text-link text-accent" target="_blank" rel="noreferrer">
-            {project.evidence.label} <ArrowUpRight />
-          </a>
+          {project.evidence.href.startsWith("/") ? (
+            <Link href={project.evidence.href} className="text-link text-accent">
+              {project.evidence.label} <ArrowRight />
+            </Link>
+          ) : (
+            <a
+              href={project.evidence.href}
+              className="text-link text-accent"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {project.evidence.label} <ArrowUpRight />
+            </a>
+          )}
         </div>
       )}
       <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
@@ -157,36 +191,61 @@ function ProjectDetails({ project }: { project: Project }) {
 
 export function ProjectArchive({ projects }: { projects: Project[] }) {
   const [query, setQuery] = useState("");
-  const filtered = projects.filter((project) =>
-    [project.title, project.tagline, ...project.stack]
-      .join(" ")
-      .toLowerCase()
-      .includes(query.trim().toLowerCase()),
+  const [topic, setTopic] = useState("All");
+  const topics = ["All", ...new Set(projects.map((project) => project.topic))];
+  const filtered = projects.filter(
+    (project) =>
+      (topic === "All" || project.topic === topic) &&
+      [project.title, project.tagline, project.topic, ...project.stack]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
   );
 
   return (
     <>
-      <div className="mt-10 mb-6 flex items-center gap-3 rounded-xl border border-line bg-surface px-4 focus-within:border-accent">
-        <Search className="text-muted" />
-        <input
-          aria-label="Search projects"
-          placeholder="Search by name or technology"
-          className="min-w-0 flex-1 py-4 outline-none!"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-        />
-        {query && (
-          <button className="icon-button" aria-label="Clear search" onClick={() => setQuery("")}>
-            <X />
-          </button>
-        )}
+      <div className="archive-tools">
+        <div className="project-search">
+          <Search className="text-muted" />
+          <input
+            aria-label="Search projects"
+            placeholder="Search projects or technologies"
+            className="min-w-0 flex-1 outline-none!"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          {query && (
+            <button className="icon-button" aria-label="Clear search" onClick={() => setQuery("")}>
+              <X />
+            </button>
+          )}
+          <span className="mono text-muted" role="status">
+            {filtered.length}{" "}
+            <span className="max-sm:sr-only">{filtered.length === 1 ? "project" : "projects"}</span>
+          </span>
+        </div>
+        <div role="group" aria-label="Filter by topic" className="topics">
+          {topics.map((item) => (
+            <button key={item} data-topic={item} aria-pressed={topic === item} onClick={() => setTopic(item)}>
+              {item}
+            </button>
+          ))}
+        </div>
       </div>
-      <p className="mono mb-5 text-muted" role="status">
-        {filtered.length} {filtered.length === 1 ? "project" : "projects"}
-      </p>
       <ProjectGallery projects={projects} results={filtered} />
       {!filtered.length && (
-        <p className="py-10 text-muted">Try another project name or a technology like Python.</p>
+        <div className="py-10 text-center">
+          <p className="text-muted">No projects match this search.</p>
+          <button
+            className="text-link text-accent"
+            onClick={() => {
+              setTopic("All");
+              setQuery("");
+            }}
+          >
+            Show all projects <ArrowRight />
+          </button>
+        </div>
       )}
     </>
   );

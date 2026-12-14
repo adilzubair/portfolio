@@ -159,16 +159,37 @@ export type Project = {
   repo?: string;
   live?: string;
   status?: string;
-  featured?: "search" | "agents" | "training";
+  topic: "Inference" | "Agents" | "Search" | "Training" | "Apps";
+  icon: string;
+  featured?: boolean;
   evidence?: { title: string; detail: string; href: string; label: string };
 };
 
 // Featured projects lead with production-style AI work: retrieval, agents, on-device inference, deployment.
 export const projects: Project[] = [
   {
+    slug: "mynf",
+    title: "mynf",
+    topic: "Inference",
+    icon: "mac",
+    featured: true,
+    tagline: "A Metal inference engine that runs a 35B model on my M5 Pro MacBook.",
+    description: "I built mynf for one model and one machine. It runs Qwen4-35B-A3B on an M5 Pro MacBook Pro with 48 GB of unified memory. I repacked quantized weights for the GPU’s matrix units and used DFlash2 to predict a tree of tokens that the model checks in a single pass.",
+    evidence: {
+      title: "153–158 tokens per second on Python code",
+      detail: "I measured warm runs generating 512 tokens with greedy decoding. On the same machine, mynf reached 84–91 tokens per second on prose and 96–113 on a question about a 6,253-token source file.",
+      href: "/writing/mynf",
+      label: "Read the interactive write-up",
+    },
+    stack: ["Metal", "Objective-C++", "GGUF", "Apple Silicon", "Qwen4", "DFlash2"],
+    repo: "https://github.com/adilzubair/mynferance",
+  },
+  {
     slug: "findit",
+    topic: "Search",
+    icon: "search",
     title: "FindIt",
-    featured: "search",
+    featured: true,
     tagline: "Search photos, videos and voice notes by meaning, right from a USB drive.",
     status: "Development preview",
     evidence: {
@@ -185,8 +206,10 @@ export const projects: Project[] = [
   },
   {
     slug: "cortex",
+    topic: "Agents",
+    icon: "agents",
     title: "Cortex",
-    featured: "agents",
+    featured: true,
     tagline: "A local coding agent that traces Python symbols and searches your codebase.",
     evidence: {
       title: "Incremental indexing",
@@ -201,8 +224,10 @@ export const projects: Project[] = [
   },
   {
     slug: "loomin-docs",
+    topic: "Apps",
+    icon: "docs",
     title: "Loomin-Docs",
-    tagline: "Collaborative writing with a grounded AI assistant, fully air-gapped",
+    tagline: "Collaborative writing with a grounded AI assistant, fully air-gapped.",
     description:
       "A team can edit documents together and ask questions about its own PDFs and notes without an internet connection. The assistant retrieves relevant passages and masks personal information before sending them to a local model. The entire editor ships as an offline Docker bundle for RHEL 9.",
     stack: ["FastAPI", "React", "Ollama", "FAISS", "Docker", "RHEL 9"],
@@ -210,8 +235,10 @@ export const projects: Project[] = [
   },
   {
     slug: "scout",
+    topic: "Search",
+    icon: "scout",
     title: "Scout",
-    tagline: "A private launcher for Windows 11, with optional local AI",
+    tagline: "A private launcher for Windows 11, with optional local AI.",
     description:
       "Open apps, search files and browser history, change settings or restore a workspace from one shortcut. Scout runs locally on Windows 11. Optional on-device models rank results and help match queries to what you meant. Available in public beta.",
     stack: ["C#", ".NET", "WPF", "EmbeddingGemma", "Local AI"],
@@ -220,8 +247,10 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-harness-basics",
+    topic: "Agents",
+    icon: "harness",
     title: "AI Harness Basics",
-    tagline: "An agent harness, built up in five runnable stages",
+    tagline: "An agent harness, built up in five runnable stages.",
     description:
       "A Python take on TejasQ's basically-ai-harness: a raw tool-using loop, then guardrails and context trimming, a harness that owns the environment, verification with retries, and deterministic recovery logic.",
     stack: ["Python", "Agents"],
@@ -229,8 +258,10 @@ export const projects: Project[] = [
   },
   {
     slug: "agents-from-scratch",
+    topic: "Agents",
+    icon: "bot",
     title: "Agents from Scratch",
-    tagline: "Agent design patterns, built from the ground up in Python",
+    tagline: "Agent design patterns, built from the ground up in Python.",
     description:
       "Building blocks and workflows for AI agents: tool use, retrieval, structured outputs, prompt chaining, routing, parallelization and orchestration.",
     stack: ["Python", "LLMs"],
@@ -238,8 +269,9 @@ export const projects: Project[] = [
   },
   {
     slug: "fine-tuning",
+    topic: "Training",
+    icon: "training",
     title: "Phi-3 QLoRA",
-    featured: "training",
     tagline: "Fine-tuning a language model for medical Q&A on a consumer GPU.",
     evidence: {
       title: "Training setup",
@@ -254,8 +286,10 @@ export const projects: Project[] = [
   },
   {
     slug: "openvino-llm",
+    topic: "Inference",
+    icon: "cpu",
     title: "TinyLlama on Intel CPUs",
-    tagline: "OpenVINO-optimised LLM chatbot for Intel AI laptops",
+    tagline: "A local chatbot optimized for Intel laptops with OpenVINO.",
     description:
       "Converts and compresses TinyLlama to OpenVINO for CPU inference, served through a Gradio chat UI with tunable temperature, top-p, top-k and repetition penalty. Built during the Intel industrial training.",
     stack: ["OpenVINO", "Python", "Gradio"],
@@ -263,8 +297,10 @@ export const projects: Project[] = [
   },
   {
     slug: "local-rag",
+    topic: "Search",
+    icon: "books",
     title: "Local RAG Agents",
-    tagline: "Agentic RAG experiments: Docling parsing, LangGraph, FastAPI",
+    tagline: "An agent that searches local documents parsed with Docling.",
     description:
       "A set of local RAG systems running Mistral and Phi-3 through Ollama: an agentic chat with semantic chunking over ChromaDB, a Docling-based multi-format document agent with LangGraph, and streaming and Wikipedia-sourced variants.",
     stack: ["LangGraph", "LangChain", "Docling", "ChromaDB", "FastAPI"],
@@ -272,8 +308,10 @@ export const projects: Project[] = [
   },
   {
     slug: "prism",
+    topic: "Apps",
+    icon: "prism",
     title: "PRISM",
-    tagline: "Multi-model, multimodal chat with per-user cost tracking",
+    tagline: "Multi-model, multimodal chat with per-user cost tracking.",
     description:
       "A full-stack chat platform with streaming responses, image input, conversation memory and switching between OpenAI and Gemini. Every request is metered so token usage and API cost are visible per user, with JWT-isolated conversations on a React, Radix and Tailwind frontend.",
     stack: ["FastAPI", "React", "TypeScript", "OpenAI", "Gemini"],
@@ -281,8 +319,10 @@ export const projects: Project[] = [
   },
   {
     slug: "odin",
+    topic: "Agents",
+    icon: "chart",
     title: "Odin",
-    tagline: "Multi-agent trading companion with autonomous trading and alerts",
+    tagline: "Multi-agent trading companion with autonomous trading and alerts.",
     description:
       "A team of analyst, trader and risk-manager agents reviews a stock from different angles, alongside autonomous trading through Alpaca, real-time monitoring and alerts that fire when past market conditions recur. Built with collaborators.",
     stack: ["FastAPI", "Next.js", "ChromaDB", "PostgreSQL", "Alpaca"],
@@ -290,6 +330,8 @@ export const projects: Project[] = [
   },
   {
     slug: "iftarinuae",
+    topic: "Apps",
+    icon: "moon",
     title: "IftarInUAE",
     tagline: "A community guide to Iftar spots across the UAE.",
     description:
@@ -300,13 +342,65 @@ export const projects: Project[] = [
   },
   {
     slug: "deckspring",
+    topic: "Apps",
+    icon: "deck",
     title: "Deckspring",
-    tagline: "Create and edit slide decks with AI — hosted or local",
+    tagline: "Create and edit slide decks with AI — hosted or local.",
     description:
       "Generates a deck from a prompt, keeps each slide as editable React source, and exports to HTML, PDF or editable PowerPoint. Run it locally with any OpenAI-compatible model, or use the hosted version with a private deck library.",
     stack: ["TypeScript", "React", "pnpm + Turbo"],
     repo: "https://github.com/adilzubair/deckspring",
     live: "https://deckspring.muhamedadil.com/",
+  },
+  {
+    slug: "transformer-lab",
+    title: "Transformer Lab",
+    topic: "Training",
+    icon: "network",
+    tagline: "Three language models built from scratch, from bigrams to a GPT-style transformer.",
+    description: "I implemented the same next-token prediction task three ways in PyTorch. The first model uses only the previous token. The second adds learned embeddings, and the third uses positional embeddings and multi-head attention.",
+    stack: ["Python", "PyTorch", "Transformers"],
+    repo: "https://github.com/adilzubair/transformer-lab",
+  },
+  {
+    slug: "portflow",
+    title: "Portflow",
+    topic: "Apps",
+    icon: "wallet",
+    tagline: "One view of holdings across brokers, markets and asset classes.",
+    description: "Portflow tracks holdings and portfolio allocation across markets including India, the US and the UAE. It can extract positions from screenshots for review, import and export holdings as JSON, and refresh prices across markets.",
+    stack: ["Next.js", "Supabase", "PWA"],
+    repo: "https://github.com/adilzubair/portflow",
+  },
+  {
+    slug: "gpt2-lora",
+    title: "GPT-2 LoRA",
+    topic: "Training",
+    icon: "tune",
+    tagline: "Teaching GPT-2 Medium to follow instructions with LoRA adapters.",
+    description: "I trained adapters on filtered Alpaca examples using the instruction, input and response format. Keeping the 355 million base parameters frozen let me train just the low-rank updates.",
+    stack: ["GPT-2", "LoRA", "Alpaca"],
+    repo: "https://github.com/adilzubair/gpt2-medium-lora-instruct",
+  },
+  {
+    slug: "distilbert",
+    title: "DistilBERT on AG News",
+    topic: "Training",
+    icon: "news",
+    tagline: "Comparing full fine-tuning and LoRA on the same news classification task.",
+    description: "I used AG News to compare updating every DistilBERT parameter against training low-rank adapters. The two experiments let me compare classification accuracy and the number of trainable weights.",
+    stack: ["DistilBERT", "PEFT", "LoRA"],
+    repo: "https://github.com/adilzubair/agnews-distilbert",
+  },
+  {
+    slug: "bluetooth-off",
+    title: "Bluetooth Off",
+    topic: "Apps",
+    icon: "bluetooth",
+    tagline: "Turn off Bluetooth on a Windows PC from an Apple Shortcut.",
+    description: "A Windows tray app lets my Shortcut check Bluetooth status and turn it off over a private Tailscale connection. The app exposes just those two operations.",
+    stack: ["Windows", "Tailscale", "Shortcuts"],
+    repo: "https://github.com/adilzubair/bluetooth-off",
   },
 ];
 

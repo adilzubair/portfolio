@@ -4,7 +4,7 @@ import { formatDate, getPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: "Notes on building LLM systems: retrieval, agents, fine-tuning and evaluation.",
+  description: "Notes on inference, retrieval and building AI systems.",
   alternates: { canonical: "/writing" },
 };
 
@@ -12,10 +12,10 @@ export default function WritingIndex() {
   const posts = getPosts();
 
   return (
-    <div className="shell max-w-3xl! py-12 sm:py-20">
+    <div className="shell max-w-3xl! pt-10 pb-16 min-[921px]:pt-0">
       <h1 className="display">Writing</h1>
       <p className="mt-4 max-w-xl text-lg text-muted">
-        Notes on retrieval, agents, fine-tuning and evaluation.
+        Notes on inference, retrieval and building AI systems.
       </p>
 
       {posts.length === 0 ? (
