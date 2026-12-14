@@ -8,8 +8,6 @@ export const site = {
   role: "Applied AI Engineer",
   location: "the UAE",
   city: "Abu Dhabi",
-  timeZone: "Asia/Dubai",
-  avatar: "/images/avatar.webp",
   email: "muhamedadil03@gmail.com",
   resume: "/resume.pdf",
   // Toggles the "open to roles" badge in the hero.
@@ -17,17 +15,10 @@ export const site = {
     open: false,
     label: "Open to on-site roles in the UAE",
   },
-  headline:
-    "I build LLM systems that hold up in production — retrieval, agents and fine-tuned models — and run the GPU infrastructure that serves them.",
-  // Large pull-quote at the top of the About section.
-  statement:
-    "Models are the easy part. I work on everything around them — grounding, evaluation, serving, and the GPUs underneath.",
-  // Scrolling strip under the hero.
-  marquee: ["LangGraph", "RAG", "Ollama", "Kubernetes", "GPU serving", "FastAPI", "QLoRA", "PyTorch", "Go", "Python", "OpenVINO", "ChromaDB", "Docker", "Evaluation"],
+  headline: "I build AI tools and run the GPU cluster that serves our models.",
   intro: [
-    "I'm an AI engineer at Cyber Core Technology in Abu Dhabi. I build internal AI applications from implementation through deployment, and I run the GPU-backed Kubernetes cluster they're served from — installing GPU nodes, joining them to the cluster, and deploying and serving models on it.",
-    "Before that, at Greentruth Technology, I built LLM-powered decision support on local models with evaluation pipelines and LoRA fine-tuning. Earlier I wrote Go and Python services at Cooee, optimized LLM inference on Intel CPUs with OpenVINO, and published two peer-reviewed papers on hyperspectral imaging as a research intern in Taiwan.",
-    "Outside work I build local-first AI tools, like FindIt, offline multimodal search that travels on an external drive; Scout, a private launcher for Windows 11; and Loomin-Docs, a collaborative editor with a grounded AI assistant for air-gapped environments.",
+    "At Intel, I worked on getting TinyLlama to run on laptop CPUs. Later, at Greentruth, I moved model inference in-house so sensitive data could stay on the company’s own machines.",
+    "How much can you do with the hardware you already have? I keep coming back to that question. That’s how I ended up building FindIt for a USB drive and Loomin-Docs for teams working on air-gapped networks.",
   ],
   socials: [
     { label: "GitHub", handle: "adilzubair", href: "https://github.com/adilzubair" },
@@ -79,7 +70,7 @@ export const experience: Role[] = [
     start: "Jul 2026",
     end: "Present",
     location: "Abu Dhabi, UAE",
-    summary: "Internal AI applications and the GPU-backed Kubernetes platform they run on.",
+    summary: "I bring GPU nodes online, deploy models and build the internal tools that use them.",
     highlights: [
       "Develop internal AI applications from implementation through deployment.",
       "Set up GPU compute nodes, from operating system installation to integration into a Kubernetes cluster.",
@@ -94,7 +85,7 @@ export const experience: Role[] = [
     end: "Jun 2026",
     location: "Dubai, UAE",
     summary:
-      "AI-powered decision support for enterprise operations, built on LLMs and small language models.",
+      "I fine-tuned language models with LoRA, moved inference on-premises and built an evaluation pipeline.",
     highlights: [
       "Designed and deployed decision support applications using LLMs and SLMs to automate operational workflows.",
       "Led the move to local LLM inference with Ollama, cutting external API dependency and keeping sensitive data on-premise.",
@@ -110,7 +101,7 @@ export const experience: Role[] = [
     start: "May 2025",
     end: "Jul 2025",
     location: "Remote, Australia",
-    summary: "Backend microservices in Go and Python for a consumer platform targeting 100K+ users.",
+    summary: "I cut notification latency by 90% by reworking RabbitMQ queues and background jobs.",
     highlights: [
       "Reworked async workflows and RabbitMQ queues, cutting end-to-end notification latency by 90%.",
       "Profiled API and database query paths to fix bottlenecks affecting 1,000+ users.",
@@ -126,7 +117,7 @@ export const experience: Role[] = [
     end: "Sep 2024",
     location: "Chiayi, Taiwan",
     summary:
-      "Hyperspectral imaging pipelines and ML research; co-authored two peer-reviewed papers.",
+      "I co-authored two papers on using machine learning to interpret hyperspectral images.",
     highlights: [
       "Co-authored “Modern Trends and Recent Applications of Hyperspectral Imaging” (Technologies, 2025), analyzing 150+ studies on ML/DL for classification and detection across healthcare, agriculture, remote sensing, and environmental monitoring.",
       "Co-authored “Advancing Urban Development: Applications of Hyperspectral Imaging in Smart City Innovations and Sustainable Solutions” (Smart Cities, 2025), reviewing AI/IoT-enabled HSI for air and water quality, waste management, transportation, and energy, with focus on edge computing and real-time processing.",
@@ -138,7 +129,7 @@ export const experience: Role[] = [
     start: "May 2024",
     end: "Jul 2024",
     location: "Bangalore, India",
-    summary: "LLM inference optimization on Intel CPUs with OpenVINO.",
+    summary: "I optimized TinyLlama for laptop CPUs and automated inference benchmarks with OpenVINO.",
     highlights: [
       "Quantized and graph-optimized TinyLlama inference for Intel AI laptops.",
       "Automated model conversion and latency/throughput benchmarking across hardware.",
@@ -151,7 +142,7 @@ export const experience: Role[] = [
     start: "Aug 2023",
     end: "Sep 2023",
     location: "Dubai, UAE",
-    summary: "ETL, CRM automation and dashboards for sales and retention.",
+    summary: "I built a data pipeline for over 3,000 customer records and automated lead qualification.",
     highlights: [
       "Automated an ETL pipeline over 3,000+ customer records to surface upsell and retention insights.",
       "Automated lead qualification and CRM workflows in Python, reducing manual effort by 70%.",
@@ -167,59 +158,99 @@ export type Project = {
   stack: string[];
   repo?: string;
   live?: string;
-  // Shown instead of a source link, e.g. for a private repository.
   status?: string;
+  topic: "Inference" | "Agents" | "Search" | "Training" | "Apps";
+  icon: string;
   featured?: boolean;
+  evidence?: { title: string; detail: string; href: string; label: string };
 };
 
 // Featured projects lead with production-style AI work: retrieval, agents, on-device inference, deployment.
 export const projects: Project[] = [
   {
-    slug: "cortex",
-    title: "Cortex",
-    tagline: "Multi-agent coding assistant for your own codebase",
-    description:
-      "A RAG-based coding assistant orchestrated with LangGraph: a planner, explorer and builder sub-agents share tools over an incrementally indexed repo. SHA-256 change detection keeps re-indexing cheap, Jedi LSP adds static analysis for Python, and retrieval is reranked before it reaches the model. Runs on local models via Ollama or on OpenAI, across multiple projects.",
-    stack: ["LangGraph", "LangChain", "Ollama", "ChromaDB", "Jedi LSP", "Python"],
-    repo: "https://github.com/adilzubair/cortex",
+    slug: "mynf",
+    title: "mynf",
+    topic: "Inference",
+    icon: "mac",
     featured: true,
+    tagline: "A Metal inference engine that runs a 35B model on my M5 Pro MacBook.",
+    description: "I built mynf for one model and one machine. It runs Qwen4-35B-A3B on an M5 Pro MacBook Pro with 48 GB of unified memory. I repacked quantized weights for the GPU’s matrix units and used DFlash2 to predict a tree of tokens that the model checks in a single pass.",
+    evidence: {
+      title: "153–158 tokens per second on Python code",
+      detail: "I measured warm runs generating 512 tokens with greedy decoding. On the same machine, mynf reached 84–91 tokens per second on prose and 96–113 on a question about a 6,253-token source file.",
+      href: "/writing/mynf",
+      label: "Read the interactive write-up",
+    },
+    stack: ["Metal", "Objective-C++", "GGUF", "Apple Silicon", "Qwen4", "DFlash2"],
+    repo: "https://github.com/adilzubair/mynferance",
   },
   {
     slug: "findit",
+    topic: "Search",
+    icon: "search",
     title: "FindIt",
-    tagline: "Offline multimodal search that travels with your drive",
+    featured: true,
+    tagline: "Search photos, videos and voice notes by meaning, right from a USB drive.",
+    status: "Development preview",
+    evidence: {
+      title: "Testing on a physical drive",
+      detail: "I tested exact and semantic search on an 8 GB FAT32 USB stick, then used the prepared drive on a second PC. The indexing worker passed 25 recovery tests, including interrupted writes and a simulated full disk.",
+      href: "https://github.com/adilzubair/FindIt/blob/main/docs/validation.md",
+      label: "View validation results",
+    },
     description:
-      "Prepare an external drive once, then search its photos, videos, documents and audio offline on any Windows PC — the app, models and index travel with the drive. On-device EmbeddingGemma 2 puts text, images, video and audio in one vector space; USearch ANN and SQLite full-text results are merged with reciprocal rank fusion. Whisper transcribes speech with offline voice-activity detection, face matching enables named-people search, and a benchmark tool measures retrieval against exhaustive search at scale.",
-    stack: ["C# / .NET", "EmbeddingGemma 2", "Whisper", "USearch", "SQLite FTS5"],
+      "I wanted to find a scene in a video by describing it, even on a PC without an internet connection. FindIt runs from a USB drive on Windows. It combines keyword and vector search with Whisper transcripts to find matching moments in video and audio.",
+    stack: ["C# / .NET", "Whisper", "USearch", "EmbeddingGemma 2", "SQLite FTS5"],
     repo: "https://github.com/adilzubair/FindIt",
     live: "https://findit.muhamedadil.com/",
+  },
+  {
+    slug: "cortex",
+    topic: "Agents",
+    icon: "agents",
+    title: "Cortex",
     featured: true,
+    tagline: "A local coding agent that traces Python symbols and searches your codebase.",
+    evidence: {
+      title: "Incremental indexing",
+      detail: "I use a SHA-256 hash for each file so a small edit only triggers new embeddings for the files that changed.",
+      href: "/writing/how-cortex-reads-your-code",
+      label: "Read the engineering notes",
+    },
+    description:
+      "Cortex indexes a repository so its agents can plan changes, explore the code and implement a solution. It hashes files to index only what changed, uses Jedi to trace Python symbols and reranks search results before sending context to a model. It works with local models through Ollama or with OpenAI.",
+    stack: ["Python", "LangGraph", "Ollama", "ChromaDB", "Jedi LSP", "LangChain"],
+    repo: "https://github.com/adilzubair/cortex",
   },
   {
     slug: "loomin-docs",
+    topic: "Apps",
+    icon: "docs",
     title: "Loomin-Docs",
-    tagline: "Collaborative writing with a grounded AI assistant, fully air-gapped",
+    tagline: "Collaborative writing with a grounded AI assistant, fully air-gapped.",
     description:
-      "An offline-first collaborative editor for air-gapped environments: real-time TipTap editing over websockets, an AI sidebar grounded in uploaded PDFs and notes via FAISS retrieval, PII masking before prompt assembly, and switchable Ollama models. Ships as an offline Docker bundle for a clean RHEL 9 VM, with a deterministic RAG faithfulness check.",
+      "A team can edit documents together and ask questions about its own PDFs and notes without an internet connection. The assistant retrieves relevant passages and masks personal information before sending them to a local model. The entire editor ships as an offline Docker bundle for RHEL 9.",
     stack: ["FastAPI", "React", "Ollama", "FAISS", "Docker", "RHEL 9"],
     repo: "https://github.com/adilzubair/Loomin-Docs",
-    featured: true,
   },
   {
     slug: "scout",
+    topic: "Search",
+    icon: "scout",
     title: "Scout",
-    tagline: "A private launcher for Windows 11, with optional local AI",
+    tagline: "A private launcher for Windows 11, with optional local AI.",
     description:
-      "Search apps, files and browser history in plain language, preview results, control Windows settings and reopen saved workspaces from one shortcut. Everything runs locally; optional on-device models (Laya decision models for ranking and intent, EmbeddingGemma 2 for multimodal search) refine results without sending data anywhere. Public beta.",
+      "Open apps, search files and browser history, change settings or restore a workspace from one shortcut. Scout runs locally on Windows 11. Optional on-device models rank results and help match queries to what you meant. Available in public beta.",
     stack: ["C#", ".NET", "WPF", "EmbeddingGemma", "Local AI"],
     repo: "https://github.com/adilzubair/scout",
     live: "https://scout.muhamedadil.com/",
-    featured: true,
   },
   {
     slug: "ai-harness-basics",
+    topic: "Agents",
+    icon: "harness",
     title: "AI Harness Basics",
-    tagline: "An agent harness, built up in five runnable stages",
+    tagline: "An agent harness, built up in five runnable stages.",
     description:
       "A Python take on TejasQ's basically-ai-harness: a raw tool-using loop, then guardrails and context trimming, a harness that owns the environment, verification with retries, and deterministic recovery logic.",
     stack: ["Python", "Agents"],
@@ -227,8 +258,10 @@ export const projects: Project[] = [
   },
   {
     slug: "agents-from-scratch",
+    topic: "Agents",
+    icon: "bot",
     title: "Agents from Scratch",
-    tagline: "Agent design patterns, built from the ground up in Python",
+    tagline: "Agent design patterns, built from the ground up in Python.",
     description:
       "Building blocks and workflows for AI agents: tool use, retrieval, structured outputs, prompt chaining, routing, parallelization and orchestration.",
     stack: ["Python", "LLMs"],
@@ -236,17 +269,27 @@ export const projects: Project[] = [
   },
   {
     slug: "fine-tuning",
-    title: "Phi-3 Medical QLoRA",
-    tagline: "QLoRA fine-tuning of small LLMs on consumer GPUs",
+    topic: "Training",
+    icon: "training",
+    title: "Phi-3 QLoRA",
+    tagline: "Fine-tuning a language model for medical Q&A on a consumer GPU.",
+    evidence: {
+      title: "Training setup",
+      detail: "I configured the run for 15,000 examples with rank-16 adapters. Each GPU processes two examples at a time and accumulates gradients over eight steps before updating the weights.",
+      href: "https://github.com/adilzubair/phi3-medical-qlora/blob/master/src/train.py",
+      label: "View training configuration",
+    },
     description:
-      "QLoRA fine-tunes of Phi-3-mini on medical Q&A with 4-bit quantization, training ~1% of parameters; companion experiments cover LoRA instruction-tuning of GPT-2 Medium and PEFT versus full fine-tuning on DistilBERT.",
-    stack: ["PyTorch", "Hugging Face PEFT", "QLoRA", "bitsandbytes"],
+      "I wanted to adapt Phi-3 Mini to medical questions on a consumer GPU. I loaded the base model in 4-bit precision, froze its weights and trained LoRA adapters on the attention and feed-forward layers.",
+    stack: ["PyTorch", "PEFT", "bitsandbytes", "QLoRA"],
     repo: "https://github.com/adilzubair/phi3-medical-qlora",
   },
   {
     slug: "openvino-llm",
+    topic: "Inference",
+    icon: "cpu",
     title: "TinyLlama on Intel CPUs",
-    tagline: "OpenVINO-optimised LLM chatbot for Intel AI laptops",
+    tagline: "A local chatbot optimized for Intel laptops with OpenVINO.",
     description:
       "Converts and compresses TinyLlama to OpenVINO for CPU inference, served through a Gradio chat UI with tunable temperature, top-p, top-k and repetition penalty. Built during the Intel industrial training.",
     stack: ["OpenVINO", "Python", "Gradio"],
@@ -254,8 +297,10 @@ export const projects: Project[] = [
   },
   {
     slug: "local-rag",
+    topic: "Search",
+    icon: "books",
     title: "Local RAG Agents",
-    tagline: "Agentic RAG experiments: Docling parsing, LangGraph, FastAPI",
+    tagline: "An agent that searches local documents parsed with Docling.",
     description:
       "A set of local RAG systems running Mistral and Phi-3 through Ollama: an agentic chat with semantic chunking over ChromaDB, a Docling-based multi-format document agent with LangGraph, and streaming and Wikipedia-sourced variants.",
     stack: ["LangGraph", "LangChain", "Docling", "ChromaDB", "FastAPI"],
@@ -263,8 +308,10 @@ export const projects: Project[] = [
   },
   {
     slug: "prism",
+    topic: "Apps",
+    icon: "prism",
     title: "PRISM",
-    tagline: "Multi-model, multimodal chat with per-user cost tracking",
+    tagline: "Multi-model, multimodal chat with per-user cost tracking.",
     description:
       "A full-stack chat platform with streaming responses, image input, conversation memory and switching between OpenAI and Gemini. Every request is metered so token usage and API cost are visible per user, with JWT-isolated conversations on a React, Radix and Tailwind frontend.",
     stack: ["FastAPI", "React", "TypeScript", "OpenAI", "Gemini"],
@@ -272,22 +319,88 @@ export const projects: Project[] = [
   },
   {
     slug: "odin",
+    topic: "Agents",
+    icon: "chart",
     title: "Odin",
-    tagline: "Multi-agent trading companion with autonomous trading and alerts",
+    tagline: "Multi-agent trading companion with autonomous trading and alerts.",
     description:
       "A team of analyst, trader and risk-manager agents reviews a stock from different angles, alongside autonomous trading through Alpaca, real-time monitoring and alerts that fire when past market conditions recur. Built with collaborators.",
     stack: ["FastAPI", "Next.js", "ChromaDB", "PostgreSQL", "Alpaca"],
     repo: "https://github.com/adilzubair/Odin-AI-Trading-Companion",
   },
   {
+    slug: "iftarinuae",
+    topic: "Apps",
+    icon: "moon",
+    title: "IftarInUAE",
+    tagline: "A community guide to Iftar spots across the UAE.",
+    description:
+      "I built a way for people to find and share Iftar spots near them. More than 40,000 people visited the site, and the community contributed nearly 200 places across the UAE.",
+    stack: ["React", "Express", "PostgreSQL", "Firebase Auth", "TanStack Query", "Vite"],
+    repo: "https://github.com/adilzubair/iftarinuae",
+    live: "https://www.iftarinuae.com/",
+  },
+  {
     slug: "deckspring",
+    topic: "Apps",
+    icon: "deck",
     title: "Deckspring",
-    tagline: "Create and edit slide decks with AI — hosted or local",
+    tagline: "Create and edit slide decks with AI — hosted or local.",
     description:
       "Generates a deck from a prompt, keeps each slide as editable React source, and exports to HTML, PDF or editable PowerPoint. Run it locally with any OpenAI-compatible model, or use the hosted version with a private deck library.",
     stack: ["TypeScript", "React", "pnpm + Turbo"],
     repo: "https://github.com/adilzubair/deckspring",
     live: "https://deckspring.muhamedadil.com/",
+  },
+  {
+    slug: "transformer-lab",
+    title: "Transformer Lab",
+    topic: "Training",
+    icon: "network",
+    tagline: "Three language models built from scratch, from bigrams to a GPT-style transformer.",
+    description: "I implemented the same next-token prediction task three ways in PyTorch. The first model uses only the previous token. The second adds learned embeddings, and the third uses positional embeddings and multi-head attention.",
+    stack: ["Python", "PyTorch", "Transformers"],
+    repo: "https://github.com/adilzubair/transformer-lab",
+  },
+  {
+    slug: "portflow",
+    title: "Portflow",
+    topic: "Apps",
+    icon: "wallet",
+    tagline: "One view of holdings across brokers, markets and asset classes.",
+    description: "Portflow tracks holdings and portfolio allocation across markets including India, the US and the UAE. It can extract positions from screenshots for review, import and export holdings as JSON, and refresh prices across markets.",
+    stack: ["Next.js", "Supabase", "PWA"],
+    repo: "https://github.com/adilzubair/portflow",
+  },
+  {
+    slug: "gpt2-lora",
+    title: "GPT-2 LoRA",
+    topic: "Training",
+    icon: "tune",
+    tagline: "Teaching GPT-2 Medium to follow instructions with LoRA adapters.",
+    description: "I trained adapters on filtered Alpaca examples using the instruction, input and response format. Keeping the 355 million base parameters frozen let me train just the low-rank updates.",
+    stack: ["GPT-2", "LoRA", "Alpaca"],
+    repo: "https://github.com/adilzubair/gpt2-medium-lora-instruct",
+  },
+  {
+    slug: "distilbert",
+    title: "DistilBERT on AG News",
+    topic: "Training",
+    icon: "news",
+    tagline: "Comparing full fine-tuning and LoRA on the same news classification task.",
+    description: "I used AG News to compare updating every DistilBERT parameter against training low-rank adapters. The two experiments let me compare classification accuracy and the number of trainable weights.",
+    stack: ["DistilBERT", "PEFT", "LoRA"],
+    repo: "https://github.com/adilzubair/agnews-distilbert",
+  },
+  {
+    slug: "bluetooth-off",
+    title: "Bluetooth Off",
+    topic: "Apps",
+    icon: "bluetooth",
+    tagline: "Turn off Bluetooth on a Windows PC from an Apple Shortcut.",
+    description: "A Windows tray app lets my Shortcut check Bluetooth status and turn it off over a private Tailscale connection. The app exposes just those two operations.",
+    stack: ["Windows", "Tailscale", "Shortcuts"],
+    repo: "https://github.com/adilzubair/bluetooth-off",
   },
 ];
 

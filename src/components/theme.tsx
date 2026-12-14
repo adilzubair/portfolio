@@ -2,14 +2,14 @@
 
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
 import { useEffect, type ReactNode } from "react";
-import { Moon, Sun } from "./icons";
+import { Moon, Sun } from "lucide-react";
 
 // Same values as --bg in globals.css and themeColor in layout.tsx.
-const themeColors = { light: "#fafaf8", dark: "#0d0d0c" };
+const themeColors = { light: "#fcfaf5", dark: "#191916" };
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   return (
-    <NextThemesProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    <NextThemesProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
       <ThemeColor />
       {children}
     </NextThemesProvider>
@@ -38,7 +38,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-line/60 hover:text-fg"
+      className="icon-button"
       aria-label="Toggle color theme"
     >
       <Sun className="hidden dark:block" />

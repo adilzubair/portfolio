@@ -2,120 +2,94 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { MapPin, Menu } from "lucide-react";
+import studio from "@/assets/studio.png";
 import { site } from "@/content/site";
 import { ThemeToggle } from "./theme";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./ui/dialog";
 
-// Floating pill navigation. A highlight slides under the link for the section in view.
 export function Header({ showWriting }: { showWriting: boolean }) {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const [section, setSection] = useState("main");
   const links = [
-    // Experience is dropped on narrow screens so the pill fits at 360px.
-    { id: "experience", href: "/#experience", label: "Experience", className: "hidden sm:block" },
-    { id: "projects", href: "/#projects", label: "Projects" },
-    ...(showWriting ? [{ id: "writing", href: "/writing", label: "Writing" }] : []),
-    { id: "contact", href: "/#contact", label: "Contact" },
+    { label: "Home", id: "main" },
+    { label: "Projects", id: "projects" },
+    { label: "Experience", id: "experience" },
+    { label: "Research", id: "publications" },
+    ...(showWriting ? [{ label: "Writing", id: "writing" }] : []),
+    { label: "About", id: "about" },
+    { label: "Contact", id: "contact" },
   ];
 
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
-  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
-  const navRef = useRef<HTMLElement>(null);
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    // Track whichever section crosses the upper third of the viewport.
-    const sections = ["experience", "projects", "writing", "contact"]
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
-      },
-      { rootMargin: "-30% 0px -65% 0px" },
-    );
-    sections.forEach((s) => io.observe(s));
-    const onTop = () => window.scrollY < 200 && setActive(null);
-    window.addEventListener("scroll", onTop, { passive: true });
-
+    if (path !== "/") return;
+    const sections = document.querySelectorAll("main section[id]");
+    const update = () => {
+      let current = "main";
+      for (const item of sections) {
+        if (item.getBoundingClientRect().top <= 140) current = item.id;
+      }
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setSection(atEnd ? "contact" : current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("scroll", onTop);
-      io.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
-  }, []);
+  }, [path]);
 
-  // Measure the active link so the highlight can slide to it.
-  useLayoutEffect(() => {
-    const measure = () => {
-      const el = active ? navRef.current?.querySelector<HTMLElement>(`[data-id="${active}"]`) : null;
-      setIndicator(el && el.offsetWidth > 0 ? { left: el.offsetLeft, width: el.offsetWidth } : null);
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [active]);
-
-  // The pill itself is the sticky element, inset from the top edge. A full-width transparent bar at top: 0
-  // gets picked up by iOS Safari to tint the status bar, which shows as a black strip above the pill.
-  // The safe-area inset keeps it below the status bar, since the page is drawn underneath it (viewportFit: cover).
-  return (
-    <header className="sticky top-[calc(env(safe-area-inset-top)_+_0.75rem)] z-40 mx-auto mt-[calc(env(safe-area-inset-top)_+_0.75rem)] w-fit max-w-[calc(100%-1.5rem)] sm:top-[calc(env(safe-area-inset-top)_+_1rem)] sm:mt-[calc(env(safe-area-inset-top)_+_1rem)]">
-      <div
-        className={`relative flex items-center gap-1 overflow-hidden rounded-full border p-1.5 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ${
-          scrolled
-            ? "border-line bg-surface/80 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.35)]"
-            : "border-line/70 bg-surface/55 shadow-[0_8px_30px_-20px_rgba(0,0,0,0.25)]"
-        }`}
-      >
+  const active = path === "/" ? section : path.split("/")[1];
+  const navigation = (
+    <nav className="nav" aria-label="Primary">
+      {links.map(({ label, id }) => (
         <Link
-          href="/"
-          className="group flex items-center gap-2 rounded-full py-0.5 pl-0.5 pr-1 sm:pr-3"
-          aria-label={`${site.name}, home`}
+          key={id}
+          href={"/#" + id}
+          aria-current={id === active ? "location" : undefined}
+          onClick={() => setOpen(false)}
         >
-          <Image
-            src={site.avatar}
-            alt=""
-            width={64}
-            height={64}
-            className="size-8 rounded-full border border-line object-cover transition-transform group-hover:-rotate-6"
-          />
-          <span className="hidden text-sm font-medium tracking-tight md:inline">{site.name}</span>
+          <svg viewBox="0 0 32 32" className="spark" aria-hidden>
+            <path
+              d="M16 0v32M0 16h32M4.7 4.7l22.6 22.6M4.7 27.3 27.3 4.7"
+              stroke="currentColor"
+              strokeWidth="5.5"
+            />
+          </svg>
+          {label}
         </Link>
+      ))}
+    </nav>
+  );
 
-        <span className="mx-0.5 h-5 w-px bg-line" aria-hidden />
-
-        <nav ref={navRef} aria-label="Primary" className="relative flex items-center">
-          <span
-            className="absolute inset-y-0 rounded-full bg-fg transition-[left,width,opacity] duration-300 ease-out"
-            style={{
-              left: indicator?.left ?? 0,
-              width: indicator?.width ?? 0,
-              opacity: indicator ? 1 : 0,
-            }}
-            aria-hidden
-          />
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              data-id={l.id}
-              aria-current={active === l.id ? "true" : undefined}
-              className={`relative rounded-full px-3 py-1.5 text-[13px] transition-colors duration-300 sm:px-3.5 sm:text-sm ${
-                active === l.id ? "text-bg" : "text-muted hover:text-fg"
-              } ${"className" in l ? l.className : ""}`}
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-
-        <span className="mx-0.5 h-5 w-px bg-line" aria-hidden />
+  return (
+    <header className="masthead">
+      <Link href="/#main" className="identity" aria-label={site.name + ", home"}>
+        <span className="avatar">
+          <Image src={studio} alt="" unoptimized preload />
+        </span>
+        <span className="brand">{site.name}</span>
+      </Link>
+      <span className="location">
+        <MapPin /> {site.city}, UAE
+      </span>
+      {navigation}
+      <div className="tools">
         <ThemeToggle />
-
-        <div className="scroll-progress absolute inset-x-4 bottom-0 h-px bg-accent" aria-hidden />
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogTrigger className="mobile-nav icon-button" aria-label="Open navigation">
+            <Menu />
+          </DialogTrigger>
+          <DialogContent aria-describedby={undefined}>
+            <DialogTitle className="sr-only">Navigation</DialogTitle>
+            {navigation}
+          </DialogContent>
+        </Dialog>
       </div>
     </header>
   );
