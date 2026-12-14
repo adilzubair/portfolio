@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { experience, projects, publications, site, skills } from "@/content/site";
+import { publications, site } from "@/content/site";
+import { ids, personNode, projectItemList, SITE_UPDATED, serializeJsonLd, alternatesFor } from "@/lib/seo";
 import { getPosts } from "@/lib/posts";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -55,7 +56,8 @@ export const metadata: Metadata = {
     "Dubai",
     "UAE",
   ],
-  alternates: { canonical: "/" },
+  // Home inherits this; child pages set their own via alternatesFor().
+  alternates: alternatesFor("/"),
   openGraph: {
     type: "website",
     url: "/",
@@ -93,51 +95,33 @@ export const viewport: Viewport = {
   ],
 };
 
-const current = experience[0];
-
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
+    personNode(description),
     {
-      "@type": "Person",
-      "@id": `${site.url}/#person`,
-      name: site.fullName,
-      alternateName: [site.name, ...site.alternateNames],
+      "@type": "ProfilePage",
+      "@id": ids.profile,
       url: site.url,
-      image: `${site.url}/opengraph-image`,
-      email: `mailto:${site.email}`,
-      jobTitle: site.role,
+      name: `${site.fullName} — ${site.role} in ${site.city}, United Arab Emirates`,
       description,
-      worksFor: { "@type": "Organization", name: current.company },
-      address: { "@type": "PostalAddress", addressCountry: "AE" },
-      alumniOf: { "@type": "CollegeOrUniversity", name: "Saintgits College of Engineering" },
-      knowsAbout: skills.flatMap((s) => s.items),
-      sameAs: site.socials.map((s) => s.href),
+      inLanguage: "en",
+      dateModified: SITE_UPDATED,
+      isPartOf: { "@id": ids.website },
+      about: { "@id": ids.person },
+      mainEntity: { "@id": ids.person },
     },
     {
       "@type": "WebSite",
-      "@id": `${site.url}/#website`,
+      "@id": ids.website,
       name: `${site.name}`,
       url: site.url,
       inLanguage: "en",
-      author: { "@id": `${site.url}/#person` },
+      author: { "@id": ids.person },
+      publisher: { "@id": ids.person },
+      about: { "@id": ids.person },
     },
-    {
-      "@type": "ItemList",
-      name: `Projects by ${site.name}`,
-      itemListElement: projects.map((p, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        item: {
-          "@type": "SoftwareSourceCode",
-          name: p.title,
-          description: p.description,
-          codeRepository: p.repo,
-          keywords: p.stack.join(", "),
-          author: { "@id": `${site.url}/#person` },
-        },
-      })),
-    },
+    projectItemList(ids.projects),
     ...publications.map((pub) => ({
       "@type": "ScholarlyArticle",
       headline: pub.title,
@@ -145,7 +129,7 @@ const jsonLd = {
       url: pub.href,
       sameAs: `https://doi.org/${pub.doi}`,
       isPartOf: { "@type": "Periodical", name: pub.venue.split(" ")[0] },
-      author: pub.authors.map((a) => (a === pub.me ? { "@id": `${site.url}/#person` } : { "@type": "Person", name: a })),
+      author: pub.authors.map((a) => (a === pub.me ? { "@id": ids.person } : { "@type": "Person", name: a })),
     })),
   ],
 };
@@ -161,7 +145,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${sans.variable} ${mono.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
         <ThemeProvider>
           <a
             href="#main"

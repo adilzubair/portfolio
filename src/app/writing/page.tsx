@@ -1,18 +1,52 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { alternatesFor, breadcrumbs, ids, serializeJsonLd } from "@/lib/seo";
+import { site } from "@/content/site";
 import { formatDate, getPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "Writing",
   description: "Notes on inference, retrieval and building AI systems.",
-  alternates: { canonical: "/writing" },
+  alternates: alternatesFor("/writing"),
+  openGraph: {
+    type: "website",
+    url: "/writing",
+    title: `Writing — ${site.name}`,
+    description: "Notes on inference, retrieval and building AI systems.",
+  },
 };
 
 export default function WritingIndex() {
   const posts = getPosts();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": `${site.url}/writing#blog`,
+        url: `${site.url}/writing`,
+        name: `Writing — ${site.name}`,
+        description: "Notes on inference, retrieval and building AI systems.",
+        inLanguage: "en",
+        isPartOf: { "@id": ids.website },
+        author: { "@id": ids.person },
+        publisher: { "@id": ids.person },
+        blogPost: posts.map((p) => ({
+          "@type": "BlogPosting",
+          headline: p.title,
+          url: `${site.url}/writing/${p.slug}`,
+          datePublished: p.date,
+          author: { "@id": ids.person },
+        })),
+      },
+      breadcrumbs([{ name: "Writing", path: "/writing" }]),
+    ],
+  };
+
   return (
     <div className="shell max-w-3xl! pt-10 pb-16 min-[921px]:pt-0">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <h1 className="display">Writing</h1>
       <p className="mt-4 max-w-xl text-lg text-muted">
         Notes on inference, retrieval and building AI systems.

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, FileText, Plus } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { CopyButton } from "@/components/copy-button";
-import { TrainingDemo } from "@/components/loss-landscape";
 import { ProjectGallery } from "@/components/projects";
 import { SocialLinks } from "@/components/section";
 import { achievements, education, experience, projects, publications, site } from "@/content/site";
@@ -194,9 +193,6 @@ function Writing() {
             </Link>
           </li>
         ))}
-        <li>
-          <TrainingDemo />
-        </li>
       </ul>
     </section>
   );

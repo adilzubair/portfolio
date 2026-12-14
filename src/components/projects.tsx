@@ -91,6 +91,7 @@ export function ProjectGallery({ projects, results }: { projects: Project[]; res
                   </div>
                   <ProjectDetails project={project} />
                 </Dialog>
+                {archive && <ProjectCrawlerCopy project={project} />}
               </li>
             </ViewTransition>
           );
@@ -134,6 +135,50 @@ function MynfResults({ href }: { href: string }) {
   );
 }
 
+type Evidence = NonNullable<Project["evidence"]>;
+
+function EvidenceLink({ evidence }: { evidence: Evidence }) {
+  return evidence.href.startsWith("/") ? (
+    <Link href={evidence.href} className="text-link text-accent">
+      {evidence.label} <ArrowRight />
+    </Link>
+  ) : (
+    <a href={evidence.href} className="text-link text-accent" target="_blank" rel="noreferrer">
+      {evidence.label} <ArrowUpRight />
+    </a>
+  );
+}
+
+// The dialog only mounts after a click, so raw-HTML readers (crawlers, AI assistants) never see
+// the details. `hidden` (display: none) keeps this out of the visual layout and the accessibility
+// tree, so nothing is read twice, while it stays in the server-rendered markup. It uses the same
+// Project fields as ProjectDetails, so the two should be updated together.
+function ProjectCrawlerCopy({ project }: { project: Project }) {
+  return (
+    <article hidden>
+      <h3>{project.title}</h3>
+      {project.status && <p>{project.status}</p>}
+      <p>{project.description}</p>
+      {project.evidence && (
+        <section>
+          <h4>{project.evidence.title}</h4>
+          <p>{project.evidence.detail}</p>
+          <EvidenceLink evidence={project.evidence} />
+        </section>
+      )}
+      <ul aria-label="Technologies">
+        {project.stack.map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
+      <p>
+        {project.live && <a href={project.live}>Visit site</a>}
+        {project.repo && <a href={project.repo}>Source code</a>}
+      </p>
+    </article>
+  );
+}
+
 function ProjectDetails({ project }: { project: Project }) {
   return (
     <DialogContent>
@@ -147,20 +192,7 @@ function ProjectDetails({ project }: { project: Project }) {
         <div className="mt-6 border-t border-line pt-5">
           <h3 className="font-semibold">{project.evidence.title}</h3>
           <p className="mt-2 leading-relaxed text-muted">{project.evidence.detail}</p>
-          {project.evidence.href.startsWith("/") ? (
-            <Link href={project.evidence.href} className="text-link text-accent">
-              {project.evidence.label} <ArrowRight />
-            </Link>
-          ) : (
-            <a
-              href={project.evidence.href}
-              className="text-link text-accent"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {project.evidence.label} <ArrowUpRight />
-            </a>
-          )}
+          <EvidenceLink evidence={project.evidence} />
         </div>
       )}
       <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">

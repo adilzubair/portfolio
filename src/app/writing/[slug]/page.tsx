@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { site } from "@/content/site";
+import { alternatesFor, breadcrumbs, ids, serializeJsonLd } from "@/lib/seo";
 import { formatDate, getAllPostSlugs, getPost } from "@/lib/posts";
 import { ArrowLeft } from "lucide-react";
 import { Tag } from "@/components/section";
@@ -29,15 +30,18 @@ export async function generateMetadata({ params }: PageProps<"/writing/[slug]">)
     title: post.meta.title,
     description: post.meta.description,
     keywords: post.meta.tags,
-    alternates: { canonical: url },
+    alternates: alternatesFor(url),
     openGraph: {
       type: "article",
       url,
       title: post.meta.title,
       description: post.meta.description,
       publishedTime: post.meta.date,
+      modifiedTime: post.meta.date,
       authors: [site.fullName],
+      tags: post.meta.tags,
     },
+    twitter: { card: "summary_large_image", title: post.meta.title, description: post.meta.description },
   };
 }
 
@@ -64,19 +68,36 @@ async function Post({ params }: { params: PageProps<"/writing/[slug]">["params"]
   if (!post) notFound();
 
   const isMynf = slug === "mynf";
+  const pageUrl = `${site.url}/writing/${slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.meta.title,
-    description: post.meta.description,
-    datePublished: post.meta.date,
-    url: `${site.url}/writing/${slug}`,
-    author: { "@type": "Person", name: site.fullName, url: site.url },
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": `${pageUrl}#article`,
+        headline: post.meta.title,
+        description: post.meta.description,
+        datePublished: post.meta.date,
+        dateModified: post.meta.date,
+        url: pageUrl,
+        mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+        image: `${site.url}/opengraph-image`,
+        inLanguage: "en",
+        ...(post.meta.tags.length ? { keywords: post.meta.tags.join(", ") } : {}),
+        author: { "@id": ids.person },
+        publisher: { "@id": ids.person },
+        isPartOf: { "@id": ids.website },
+      },
+      breadcrumbs([
+        { name: "Writing", path: "/writing" },
+        { name: post.meta.title, path: `/writing/${slug}` },
+      ]),
+    ],
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <header className={isMynf ? "mt-5 border-t-4 border-fg pt-6" : "mt-10 border-b border-line pb-8"}>
         <p className="font-mono text-xs text-muted">
           <time dateTime={post.meta.date}>{formatDate(post.meta.date)}</time> · {post.meta.readingMinutes} min
