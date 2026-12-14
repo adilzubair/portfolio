@@ -1,10 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, FileText, MapPin, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText, Plus } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { CopyButton } from "@/components/copy-button";
 import { TrainingDemo } from "@/components/loss-landscape";
-import { SocialIcon } from "@/components/icons";
 import { ProjectGallery } from "@/components/projects";
 import { SocialLinks } from "@/components/section";
 import { achievements, education, experience, projects, publications, site } from "@/content/site";
@@ -12,45 +10,34 @@ import { formatDate, getPosts } from "@/lib/posts";
 
 function Introduction() {
   return (
-    <section className="hero" aria-label="Introduction">
-      <div className="shell hero-inner">
-        <div className="hero-copy">
-          <div className="location mono">
-            <MapPin /> {site.city}, UAE
-          </div>
-          <h1>
-            Hey, I’m Adil<span>.</span>
-          </h1>
-          <p className="role">{site.role}</p>
-          <p className="intro">
-            At <a href="#experience">{experience[0].company}</a>, {site.headline} For fun, I built a search
-            engine that runs from a <a href="#project-findit">USB stick</a>.
-          </p>
-          {site.availability.open && <p className="mt-3 text-accent">{site.availability.label}</p>}
-          <div className="actions">
-            <a className="action" href={site.resume} target="_blank" rel="noopener">
-              <FileText /> Résumé <ArrowUpRight />
-            </a>
-            {site.socials
-              .filter(({ label }) => label !== "X")
-              .map(({ label, href }) => (
-                <a key={label} className="text-link" href={href} target="_blank" rel="noreferrer">
-                  <SocialIcon label={label} /> {label}
-                </a>
-              ))}
-          </div>
-        </div>
-        <div className="studio">
-          <Image
-            src="/abu-dhabi.webp"
-            alt="Adil at his keyboard, with the Abu Dhabi skyline outside his window at dusk"
-            width={1536}
-            height={1024}
-            preload
-            unoptimized
-          />
-          <TrainingDemo />
-        </div>
+    <section className="intro" aria-label="Introduction">
+      <h1>
+        Hi, I’m{" "}
+        <span className="underlined">
+          Adil<span>.</span>
+          <svg viewBox="0 0 210 20" fill="none" preserveAspectRatio="none" aria-hidden>
+            <path d="M5 15 Q82 -1 202 8" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+          </svg>
+        </span>
+      </h1>
+      <p>
+        I’m an <strong>applied AI engineer</strong> at <a href="#experience">{experience[0].company}</a>
+        <span className="min-[921px]:hidden"> in {site.city}</span>. {site.headline}
+      </p>
+      <p>
+        I have a soft spot for software that works offline. I’ve built a{" "}
+        <a href="#project-findit">search engine that lives on a USB stick</a> and a{" "}
+        <a href="#project-cortex">coding agent</a> that runs on your laptop.
+      </p>
+      {site.availability.open && <p className="text-accent">{site.availability.label}</p>}
+      <div className="actions">
+        <a className="action" href="#contact">
+          Get in touch <ArrowUpRight />
+        </a>
+        <a className="action outline-action" href={site.resume} target="_blank" rel="noopener">
+          <FileText /> Résumé
+        </a>
+        <SocialLinks />
       </div>
     </section>
   );
@@ -72,13 +59,13 @@ function SelectedProjects() {
 
 function Experience() {
   return (
-    <section className="split block-section" id="experience">
-      <aside>
+    <section className="block-section" id="experience">
+      <div className="section-head">
         <h2 className="section-title">Experience</h2>
         <a className="text-link" href={site.resume} target="_blank" rel="noopener">
           View résumé <ArrowUpRight />
         </a>
-      </aside>
+      </div>
       <div className="rows">
         {experience.map((role) => (
           <details key={role.company}>
@@ -86,7 +73,6 @@ function Experience() {
               <span>
                 <span className="role-title">{role.company}</span>
                 <span className="caption">{role.title}</span>
-                <span className="role-summary">{role.summary}</span>
               </span>
               <span className="role-dates mono">
                 {role.start} – {role.end}
@@ -95,6 +81,7 @@ function Experience() {
             </summary>
             <div className="pb-8 text-muted">
               <p className="mono mb-4">{role.location}</p>
+              <p className="mb-3 font-medium text-fg">{role.summary}</p>
               <ul className="list-disc space-y-2 pl-5 leading-relaxed marker:text-accent">
                 {role.highlights.map((point) => (
                   <li key={point}>{point}</li>
@@ -186,13 +173,13 @@ function Writing() {
   const posts = getPosts();
   if (!posts.length) return null;
   return (
-    <section className="split block-section" id="writing">
-      <aside>
+    <section className="block-section" id="writing">
+      <div className="section-head">
         <h2 className="section-title">Writing</h2>
         <Link className="text-link" href="/writing">
           All writing <ArrowRight />
         </Link>
-      </aside>
+      </div>
       <ul className="rows">
         {posts.slice(0, 3).map((post) => (
           <li key={post.slug}>
@@ -201,12 +188,15 @@ function Writing() {
                 <p className="mono mb-3 text-muted">
                   {formatDate(post.date)} · {post.readingMinutes} min read {post.draft && "· Draft"}
                 </p>
-                <h3 className="title">{post.title}</h3>
+                <h3 className="role-title">{post.title}</h3>
               </div>
               <ArrowRight />
             </Link>
           </li>
         ))}
+        <li>
+          <TrainingDemo />
+        </li>
       </ul>
     </section>
   );
@@ -214,33 +204,31 @@ function Writing() {
 
 export default function Home() {
   return (
-    <>
+    <div className="shell">
       <Introduction />
-      <div className="shell">
-        <SelectedProjects />
-        <Experience />
-        <Publications />
-        <Writing />
-        <About />
-        <section id="contact" className="block-section grid gap-10 md:grid-cols-2 md:gap-16">
-          <div>
-            <h2 className="section-title">Get in touch</h2>
-            <p className="readable mt-5 mb-6 max-w-sm">
-              Working on local models, retrieval or GPU infrastructure? I’d love to hear what you’re building.
-            </p>
-            <div className="inline-flex items-center gap-2">
-              <a href={"mailto:" + site.email} className="font-mono text-sm hover:text-accent">
-                {site.email}
-              </a>
-              <CopyButton email={site.email} />
-            </div>
-            <div className="mt-4 -ml-3">
-              <SocialLinks />
-            </div>
+      <SelectedProjects />
+      <Experience />
+      <Publications />
+      <Writing />
+      <About />
+      <section id="contact" className="block-section grid gap-10 md:grid-cols-2 md:gap-16">
+        <div>
+          <h2 className="section-title">Get in touch</h2>
+          <p className="readable mt-5 mb-6 max-w-sm">
+            Working on local models, retrieval or GPU infrastructure? I’d love to hear what you’re building.
+          </p>
+          <div className="inline-flex items-center gap-2">
+            <a href={"mailto:" + site.email} className="font-mono text-sm hover:text-accent">
+              {site.email}
+            </a>
+            <CopyButton email={site.email} />
           </div>
-          <ContactForm />
-        </section>
-      </div>
-    </>
+          <div className="mt-4 -ml-3">
+            <SocialLinks />
+          </div>
+        </div>
+        <ContactForm />
+      </section>
+    </div>
   );
 }

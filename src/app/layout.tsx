@@ -88,8 +88,8 @@ export const viewport: Viewport = {
   // Draw edge to edge, under the iPhone status bar; globals.css and the header pad by the safe-area insets.
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf7f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e1016" },
+    { media: "(prefers-color-scheme: light)", color: "#fcfaf5" },
+    { media: "(prefers-color-scheme: dark)", color: "#191916" },
   ],
 };
 
@@ -169,11 +169,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Skip to content
           </a>
-          <Header showWriting={showWriting} />
-          <main id="main" className="w-full flex-1">
-            {children}
-          </main>
-          <Footer />
+          <div className="notebook">
+            <Header showWriting={showWriting} />
+            <div className="flex min-w-0 flex-1 flex-col">
+              <main id="main" className="flex-1">
+                {children}
+              </main>
+              <Footer />
+            </div>
+          </div>
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />

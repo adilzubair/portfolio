@@ -15,7 +15,7 @@ export const site = {
     open: false,
     label: "Open to on-site roles in the UAE",
   },
-  headline: "I build AI applications and run a GPU-backed Kubernetes cluster.",
+  headline: "I build AI tools and run the GPU cluster that serves our models.",
   intro: [
     "At Intel, I worked on getting TinyLlama to run on laptop CPUs. Later, at Greentruth, I moved model inference in-house so sensitive data could stay on the company’s own machines.",
     "How much can you do with the hardware you already have? I keep coming back to that question. That’s how I ended up building FindIt for a USB drive and Loomin-Docs for teams working on air-gapped networks.",
@@ -169,7 +169,7 @@ export const projects: Project[] = [
     slug: "findit",
     title: "FindIt",
     featured: "search",
-    tagline: "Search a video by describing a scene, or jump to a phrase in a voice memo. The whole thing runs offline from a USB drive.",
+    tagline: "Search photos, videos and voice notes by meaning, right from a USB drive.",
     status: "Development preview",
     evidence: {
       title: "Testing on a physical drive",
@@ -187,7 +187,7 @@ export const projects: Project[] = [
     slug: "cortex",
     title: "Cortex",
     featured: "agents",
-    tagline: "A coding agent that follows Python references and searches your repository by meaning. It can run locally with Ollama.",
+    tagline: "A local coding agent that traces Python symbols and searches your codebase.",
     evidence: {
       title: "Incremental indexing",
       detail: "I use a SHA-256 hash for each file so a small edit only triggers new embeddings for the files that changed.",
@@ -240,7 +240,7 @@ export const projects: Project[] = [
     slug: "fine-tuning",
     title: "Phi-3 QLoRA",
     featured: "training",
-    tagline: "I fine-tuned Phi-3 Mini for medical Q&A on a consumer GPU using 4-bit weights and small, trainable adapters.",
+    tagline: "Fine-tuning a language model for medical Q&A on a consumer GPU.",
     evidence: {
       title: "Training setup",
       detail: "I configured the run for 15,000 examples with rank-16 adapters. Each GPU processes two examples at a time and accumulates gradients over eight steps before updating the weights.",

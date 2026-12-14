@@ -98,11 +98,11 @@ function drawSurface(canvas: HTMLCanvasElement) {
 export function TrainingDemo() {
   return (
     <Dialog>
-      <DialogTrigger
-        className="monitor"
-        title="Explore gradient descent"
-        aria-label="Explore gradient descent"
-      >
+      <DialogTrigger className="row-link">
+        <span>
+          <span className="mono mb-3 block text-muted">Interactive demo</span>
+          <span className="role-title">Gradient descent in ten steps</span>
+        </span>
         <Maximize2 />
       </DialogTrigger>
       <DialogContent>

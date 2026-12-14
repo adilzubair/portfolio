@@ -56,6 +56,7 @@ export function ProjectGallery({ projects, results }: { projects: Project[]; res
             <Dialog open={selected === project.slug} onOpenChange={(open) => toggle(project, open)}>
               <DialogTrigger
                 className={compact ? "row-link" : "project-card"}
+                data-topic={project.featured}
                 aria-label={project.title + " — " + project.tagline + ". View details"}
               >
                 {compact ? (

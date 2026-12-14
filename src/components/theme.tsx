@@ -5,11 +5,11 @@ import { useEffect, type ReactNode } from "react";
 import { Moon, Sun } from "lucide-react";
 
 // Same values as --bg in globals.css and themeColor in layout.tsx.
-const themeColors = { light: "#faf7f1", dark: "#0e1016" };
+const themeColors = { light: "#fcfaf5", dark: "#191916" };
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   return (
-    <NextThemesProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+    <NextThemesProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
       <ThemeColor />
       {children}
     </NextThemesProvider>
