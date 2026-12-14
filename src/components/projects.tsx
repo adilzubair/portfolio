@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Cpu, Plus, ScanSearch, Search, Workflow, X } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, ArrowUpRight, Plus, Search, X } from "lucide-react";
 import type { Project } from "@/content/site";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ui/dialog";
 import { CopyButton } from "./copy-button";
 import { GitHub } from "./icons";
 import { Tag } from "./section";
-
-const categoryIcons = { search: ScanSearch, agents: Workflow, training: Cpu };
 
 // Keep existing portfolio bookmarks valid, including projects now listed only in the archive.
 export function ProjectGallery({ projects, results }: { projects: Project[]; results?: Project[] }) {
@@ -17,10 +16,10 @@ export function ProjectGallery({ projects, results }: { projects: Project[]; res
   const visible = results ?? projects.filter((project) => project.featured);
 
   useEffect(() => {
-    function readLocation() {
+    function readLocation(event?: Event) {
       const project = projects.find((item) => window.location.hash === "#project-" + item.slug);
       setSelected(project?.slug ?? "");
-      if (project && !compact && !project.featured) {
+      if (!event && project && !compact && !project.featured) {
         document.getElementById("projects")?.scrollIntoView({ behavior: "instant" });
       }
     }
@@ -87,13 +86,17 @@ export function ProjectGallery({ projects, results }: { projects: Project[]; res
 
 function FeaturedCard({ project }: { project: Project }) {
   if (!project.featured) return null;
-  const Icon = categoryIcons[project.featured];
   return (
     <>
       <span className="project-heading">
-        <span className="project-icon">
-          <Icon />
-        </span>
+        <Image
+          src={`/pixels/${project.featured}.png`}
+          className="project-icon"
+          width={40}
+          height={40}
+          alt=""
+          unoptimized
+        />
         <span className="project-name">{project.title}</span>
         <ArrowRight className="project-arrow" />
       </span>

@@ -88,8 +88,8 @@ export const viewport: Viewport = {
   // Draw edge to edge, under the iPhone status bar; globals.css and the header pad by the safe-area insets.
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0e14" },
+    { media: "(prefers-color-scheme: light)", color: "#faf7f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1016" },
   ],
 };
 

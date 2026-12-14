@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { Maximize2, RotateCcw } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ui/dialog";
 
 // A synthetic two-parameter objective. Both the mesh and the optimizer use this function.
 function loss(x: number, y: number) {
@@ -94,7 +95,29 @@ function drawSurface(canvas: HTMLCanvasElement) {
   }
 }
 
-export function LossLandscape() {
+export function TrainingDemo() {
+  return (
+    <Dialog>
+      <DialogTrigger
+        className="monitor"
+        title="Explore gradient descent"
+        aria-label="Explore gradient descent"
+      >
+        <Maximize2 />
+      </DialogTrigger>
+      <DialogContent>
+        <DialogTitle className="section-title pr-8">Gradient descent</DialogTitle>
+        <DialogDescription className="my-4 leading-relaxed text-muted">
+          Each step adjusts two model parameters to reduce the loss. Replay the ten steps on this simulated
+          surface to see how the updates get smaller as the slope flattens.
+        </DialogDescription>
+        <LossLandscape />
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function LossLandscape() {
   const surface = useRef<HTMLCanvasElement>(null);
   const [step, setStep] = useState(last);
   const running = step < last;

@@ -15,10 +15,10 @@ export const site = {
     open: false,
     label: "Open to on-site roles in the UAE",
   },
-  headline: "I build AI agents and offline search systems.",
+  headline: "I build AI applications and run a GPU-backed Kubernetes cluster.",
   intro: [
-    "I like working with constraints. What can a language model do on a laptop CPU? Can you search a video by describing a scene, with everything running from a USB drive?",
-    "Those questions have taken me from optimizing TinyLlama on Intel CPUs to building FindIt and Loomin-Docs, a collaborative editor for teams on air-gapped networks.",
+    "At Intel, I worked on getting TinyLlama to run on laptop CPUs. Later, at Greentruth, I moved model inference in-house so sensitive data could stay on the company’s own machines.",
+    "How much can you do with the hardware you already have? I keep coming back to that question. That’s how I ended up building FindIt for a USB drive and Loomin-Docs for teams working on air-gapped networks.",
   ],
   socials: [
     { label: "GitHub", handle: "adilzubair", href: "https://github.com/adilzubair" },
@@ -70,7 +70,7 @@ export const experience: Role[] = [
     start: "Jul 2026",
     end: "Present",
     location: "Abu Dhabi, UAE",
-    summary: "Internal AI applications and the GPU-backed Kubernetes platform they run on.",
+    summary: "I bring GPU nodes online, deploy models and build the internal tools that use them.",
     highlights: [
       "Develop internal AI applications from implementation through deployment.",
       "Set up GPU compute nodes, from operating system installation to integration into a Kubernetes cluster.",
@@ -85,7 +85,7 @@ export const experience: Role[] = [
     end: "Jun 2026",
     location: "Dubai, UAE",
     summary:
-      "AI-powered decision support for enterprise operations, built on LLMs and small language models.",
+      "I fine-tuned language models with LoRA, moved inference on-premises and built an evaluation pipeline.",
     highlights: [
       "Designed and deployed decision support applications using LLMs and SLMs to automate operational workflows.",
       "Led the move to local LLM inference with Ollama, cutting external API dependency and keeping sensitive data on-premise.",
@@ -101,7 +101,7 @@ export const experience: Role[] = [
     start: "May 2025",
     end: "Jul 2025",
     location: "Remote, Australia",
-    summary: "Backend microservices in Go and Python for a consumer platform targeting 100K+ users.",
+    summary: "I cut notification latency by 90% by reworking RabbitMQ queues and background jobs.",
     highlights: [
       "Reworked async workflows and RabbitMQ queues, cutting end-to-end notification latency by 90%.",
       "Profiled API and database query paths to fix bottlenecks affecting 1,000+ users.",
@@ -117,7 +117,7 @@ export const experience: Role[] = [
     end: "Sep 2024",
     location: "Chiayi, Taiwan",
     summary:
-      "Hyperspectral imaging pipelines and ML research; co-authored two peer-reviewed papers.",
+      "I co-authored two papers on using machine learning to interpret hyperspectral images.",
     highlights: [
       "Co-authored “Modern Trends and Recent Applications of Hyperspectral Imaging” (Technologies, 2025), analyzing 150+ studies on ML/DL for classification and detection across healthcare, agriculture, remote sensing, and environmental monitoring.",
       "Co-authored “Advancing Urban Development: Applications of Hyperspectral Imaging in Smart City Innovations and Sustainable Solutions” (Smart Cities, 2025), reviewing AI/IoT-enabled HSI for air and water quality, waste management, transportation, and energy, with focus on edge computing and real-time processing.",
@@ -129,7 +129,7 @@ export const experience: Role[] = [
     start: "May 2024",
     end: "Jul 2024",
     location: "Bangalore, India",
-    summary: "LLM inference optimization on Intel CPUs with OpenVINO.",
+    summary: "I optimized TinyLlama for laptop CPUs and automated inference benchmarks with OpenVINO.",
     highlights: [
       "Quantized and graph-optimized TinyLlama inference for Intel AI laptops.",
       "Automated model conversion and latency/throughput benchmarking across hardware.",
@@ -142,7 +142,7 @@ export const experience: Role[] = [
     start: "Aug 2023",
     end: "Sep 2023",
     location: "Dubai, UAE",
-    summary: "ETL, CRM automation and dashboards for sales and retention.",
+    summary: "I built a data pipeline for over 3,000 customer records and automated lead qualification.",
     highlights: [
       "Automated an ETL pipeline over 3,000+ customer records to surface upsell and retention insights.",
       "Automated lead qualification and CRM workflows in Python, reducing manual effort by 70%.",
@@ -169,7 +169,7 @@ export const projects: Project[] = [
     slug: "findit",
     title: "FindIt",
     featured: "search",
-    tagline: "Offline multimodal search for photos, video, audio and documents. The models and index travel on a USB drive.",
+    tagline: "Search a video by describing a scene, or jump to a phrase in a voice memo. The whole thing runs offline from a USB drive.",
     status: "Development preview",
     evidence: {
       title: "Testing on a physical drive",
@@ -187,7 +187,7 @@ export const projects: Project[] = [
     slug: "cortex",
     title: "Cortex",
     featured: "agents",
-    tagline: "A coding assistant that combines semantic search with Python symbol analysis to trace definitions and references.",
+    tagline: "A coding agent that follows Python references and searches your repository by meaning. It can run locally with Ollama.",
     evidence: {
       title: "Incremental indexing",
       detail: "I use a SHA-256 hash for each file so a small edit only triggers new embeddings for the files that changed.",
@@ -240,7 +240,7 @@ export const projects: Project[] = [
     slug: "fine-tuning",
     title: "Phi-3 QLoRA",
     featured: "training",
-    tagline: "Fine-tuning Phi-3 Mini on medical Q&A with 4-bit weights and LoRA adapters to fit a consumer GPU.",
+    tagline: "I fine-tuned Phi-3 Mini for medical Q&A on a consumer GPU using 4-bit weights and small, trainable adapters.",
     evidence: {
       title: "Training setup",
       detail: "I configured the run for 15,000 examples with rank-16 adapters. Each GPU processes two examples at a time and accumulates gradients over eight steps before updating the weights.",
@@ -287,6 +287,16 @@ export const projects: Project[] = [
       "A team of analyst, trader and risk-manager agents reviews a stock from different angles, alongside autonomous trading through Alpaca, real-time monitoring and alerts that fire when past market conditions recur. Built with collaborators.",
     stack: ["FastAPI", "Next.js", "ChromaDB", "PostgreSQL", "Alpaca"],
     repo: "https://github.com/adilzubair/Odin-AI-Trading-Companion",
+  },
+  {
+    slug: "iftarinuae",
+    title: "IftarInUAE",
+    tagline: "A community guide to Iftar spots across the UAE.",
+    description:
+      "I built a way for people to find and share Iftar spots near them. More than 40,000 people visited the site, and the community contributed nearly 200 places across the UAE.",
+    stack: ["React", "Express", "PostgreSQL", "Firebase Auth", "TanStack Query", "Vite"],
+    repo: "https://github.com/adilzubair/iftarinuae",
+    live: "https://www.iftarinuae.com/",
   },
   {
     slug: "deckspring",
