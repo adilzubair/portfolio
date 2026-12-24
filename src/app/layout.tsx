@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { publications, site } from "@/content/site";
-import { ids, personNode, projectItemList, SITE_UPDATED, serializeJsonLd, alternatesFor, journalName } from "@/lib/seo";
+import { ids, personNode, projectItemList, serializeJsonLd, alternatesFor, journalName } from "@/lib/seo";
 import { getPosts } from "@/lib/posts";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -106,7 +106,6 @@ const jsonLd = {
       name: `${site.fullName} — ${site.role} in ${site.city}, United Arab Emirates`,
       description,
       inLanguage: "en",
-      dateModified: SITE_UPDATED,
       isPartOf: { "@id": ids.website },
       about: { "@id": ids.person },
       mainEntity: { "@id": ids.person },

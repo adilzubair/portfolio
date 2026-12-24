@@ -2,7 +2,7 @@
 // Update facts here; components and SEO metadata read from this file.
 
 export const site = {
-  url: "https://muhamedadil.com",
+  url: "https://www.muhamedadil.com",
   name: "Muhamed Adil",
   fullName: "Muhamed Adil Edavana Valappil",
   role: "Applied AI Engineer",
